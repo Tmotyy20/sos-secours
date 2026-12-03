@@ -1,0 +1,47 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+import { PRODUCT_CATEGORIES } from '@/collections/Products'
+import { Price } from '@/components/shop/Price'
+import { Container, PageHero, PhotoSlot } from '@/components/ui/Layout'
+import { getPayloadClient } from '@/lib/payload'
+
+export const metadata: Metadata = { title: 'Boutique', description: 'Matériel de secours, défibrillation, incendie et pédagogie. Demande de devis en ligne.' }
+
+export default async function ShopPage() {
+  const payload = await getPayloadClient()
+  const { docs: products } = await payload.find({ collection: 'products', sort: 'order', pagination: false })
+  return (
+    <>
+      <PageHero eyebrow="Boutique" title="Le matériel de vos secours" intro="Défibrillateurs, trousses, équipements d’évacuation et matériel pédagogique. Composez votre panier : nous vous adressons un devis, sans paiement en ligne." />
+      <Container className="space-y-16 py-14 sm:py-20">
+        {PRODUCT_CATEGORIES.map((cat) => {
+          const list = products.filter((p) => p.category === cat.value)
+          if (!list.length) return null
+          return (
+            <section key={cat.value} aria-labelledby={`cat-${cat.value}`}>
+              <h2 id={`cat-${cat.value}`} className="border-b border-ink pb-4 text-3xl">{cat.label}</h2>
+              <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {list.map((p) => (
+                  <li key={p.id}>
+                    <article className="group relative flex h-full flex-col border border-line bg-paper transition-colors hover:border-ink">
+                      <PhotoSlot label={p.name} className="aspect-square" />
+                      <div className="flex flex-1 flex-col p-5">
+                        <h3 className="text-2xl leading-tight"><Link href={`/boutique/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
+                        <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{p.summary.replace(/\[À CONFIRMER CLIENT[^\]]*\]/, 'Description à venir.')}</p>
+                        <div className="mt-auto flex items-baseline justify-between gap-3 pt-5">
+                          <Price product={p} />
+                          {p.minQuantity && p.minQuantity > 1 ? <span className="text-xs text-ink-mute">Min. {p.minQuantity}</span> : null}
+                        </div>
+                      </div>
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        })}
+      </Container>
+    </>
+  )
+}

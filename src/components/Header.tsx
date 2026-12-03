@@ -38,7 +38,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ivory/92 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-4 min-[360px]:px-5 sm:gap-6 sm:px-8 lg:px-12">
         <Logo />
         <nav aria-label="Navigation principale" className="hidden xl:block">
           <ul className="flex items-center gap-8">
@@ -55,10 +55,11 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <CartLink />
-          <Link href="/devis" className={buttonClass('primary', 'hidden px-5! py-3! whitespace-nowrap sm:inline-flex')}>
-            Demander un devis
+          <Link href="/devis" aria-label="Demander un devis" className={buttonClass('primary', 'px-3.5! py-2.5! whitespace-nowrap sm:px-5! sm:py-3!')}>
+            <span className="sm:hidden">Devis</span>
+            <span className="max-sm:hidden">Demander un devis</span>
           </Link>
           <button
             type="button"

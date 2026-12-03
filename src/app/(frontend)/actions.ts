@@ -1,7 +1,6 @@
 'use server'
 
 import { headers } from 'next/headers'
-import { revalidatePath } from 'next/cache'
 
 import { absoluteUrl, sendMail } from '@/lib/email'
 import { formatDate, formatTime } from '@/lib/format'
@@ -204,7 +203,6 @@ export async function submitRegistration(_prev: FormState, form: FormData): Prom
       cgvAcceptedAt: new Date().toISOString(),
     },
   })
-  revalidatePath(`/formations/${course.slug}`)
 
   const when = `${formatDate(session.startDate)}, ${formatTime(session.startDate)} – ${formatTime(session.endDate)}`
   await sendMail(payload, d.email, `Inscription enregistrée : ${course.title}`, 'Votre inscription est enregistrée', [
@@ -234,6 +232,7 @@ export async function submitEvaluation(_prev: FormState, form: FormData): Promis
   const d = parsed.data
   const payload = await getPayloadClient()
 
+  // Pages are rendered dynamically: no revalidation needed (it would also swap this page to its "already used" state).
   // Atomic single use: only a row still "pending" with this token is updated.
   const { docs } = await payload.update({
     collection: 'evaluations',
@@ -243,7 +242,5 @@ export async function submitEvaluation(_prev: FormState, form: FormData): Promis
   })
   if (!docs.length) return { status: 'error', message: 'Ce lien d’évaluation a déjà été utilisé ou n’est plus valide.' }
 
-  const course = docs[0].course
-  if (typeof course === 'object') revalidatePath(`/formations/${course.slug}`)
   return { status: 'success', message: 'Merci. Votre évaluation est enregistrée : elle est déjà prise en compte dans la note de la formation.' }
 }

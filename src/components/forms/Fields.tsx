@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { useFormStatus } from 'react-dom'
 
@@ -100,7 +101,7 @@ export function ErrorSummary({ state }: { state: FormState }) {
   return (
     <div role="alert" className="border-l-2 border-accent bg-paper px-5 py-4 text-sm">
       <p className="font-medium text-accent">{state.message}</p>
-      {state.errors && Object.keys(state.errors).length > 1 && (
+      {state.errors && Object.keys(state.errors).length > 0 && (
         <ul className="mt-2 list-inside list-disc text-ink-soft">
           {Object.entries(state.errors).map(([k, v]) => <li key={k}>{v}</li>)}
         </ul>
@@ -123,6 +124,6 @@ export function Success({ state, children }: { state: FormState; children?: Reac
 export const LEGAL_NOTE = (
   <>
     Vos données servent uniquement à traiter votre demande. Elles sont conservées 3 ans à compter du dernier contact.{' '}
-    <a href="/informations/confidentialite" className="link-underline">Confidentialité</a>
+    <Link href="/informations/confidentialite" className="link-underline">Confidentialité</Link>
   </>
 )

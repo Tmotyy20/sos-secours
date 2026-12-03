@@ -14,7 +14,10 @@ const phone = z
   .optional()
   .transform((v) => v || undefined)
   .refine((v) => !v || /^[+0-9 ().-]{6,30}$/.test(v), 'Téléphone : numéro invalide.')
-const sector = z.enum(values(SECTOR_CHOICES) as [string, ...string[]]).optional()
+const sector = z.preprocess(
+  (v) => (v === '' || v == null ? undefined : v),
+  z.enum(values(SECTOR_CHOICES) as [string, ...string[]], { error: 'Secteur : choix invalide.' }).optional(),
+)
 
 const contactBlock = {
   company: req('Entreprise'),

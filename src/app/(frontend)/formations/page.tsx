@@ -72,7 +72,7 @@ export default async function CataloguePage({ searchParams }: Props) {
         </div>
 
         <div className="mt-8 flex items-center justify-between text-sm text-ink-soft" aria-live="polite">
-          <p data-testid="course-count">{courses.length} formation{courses.length > 1 ? 's' : ''}</p>
+          <p data-testid="course-count" data-count={courses.length}>{courses.length} formation{courses.length > 1 ? 's' : ''}</p>
           {active && <Link href="/formations" className="link-underline">Réinitialiser les filtres</Link>}
         </div>
 

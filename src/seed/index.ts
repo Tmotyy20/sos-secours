@@ -242,6 +242,27 @@ for (const [index, [slug, date, attendees]] of PAST.entries()) {
     evaluations++
   }
 }
+// A session completed last week whose evaluation links are still to send (dashboard demo)
+{
+  const s = await createSession('mac-sst-maintien-et-actualisation', '2026-11-26')
+  await payload.update({ collection: 'sessions', id: s.id, data: { status: 'completed', attendees: 6, completers: 6, assessed: 6, passed: 6 } })
+  const contact = person()
+  await payload.create({
+    collection: 'registrations',
+    data: {
+      session: s.id,
+      course: courseIds['mac-sst-maintien-et-actualisation'],
+      status: 'confirmed',
+      company: COMPANIES.btp[0],
+      sector: 'btp',
+      contactName: contact.name,
+      contactEmail: contact.email,
+      participants: Array.from({ length: 6 }, () => person()),
+      cgvAcceptedAt: new Date('2026-11-02').toISOString(),
+      isDemo: true,
+    },
+  })
+}
 log(`${upcoming.length} upcoming + ${PAST.length} completed sessions, ${evaluations} evaluations`)
 
 // --- Registrations on upcoming sessions ---------------------------------------------------
