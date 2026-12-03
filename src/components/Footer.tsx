@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer className="bg-ink text-ivory/80">
       <Container className="py-16 sm:py-20">
-        <div className="grid gap-12 md:grid-cols-12">
+        <div data-fx-stagger className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Logo tone="light" />
             <p className="mt-6 max-w-sm text-sm leading-relaxed">
@@ -42,7 +42,7 @@ export function Footer() {
             </address>
           </div>
         </div>
-        <div className="mt-16 flex flex-col gap-6 border-t border-ivory/15 pt-8 text-xs text-ivory/55 md:flex-row md:items-center md:justify-between">
+        <div className="fx-reveal mt-16 flex flex-col gap-6 border-t border-ivory/15 pt-8 text-xs text-ivory/55 md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {LEGAL_LINKS.map((l) => (
               <li key={l.href}><Link className="hover:text-ivory" href={l.href}>{l.label}</Link></li>

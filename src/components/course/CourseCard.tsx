@@ -11,7 +11,7 @@ import { RatingInline } from './Rating'
 
 export function CourseCard({ course, stats, withPhoto = false }: { course: Course; stats?: RatingStats; withPhoto?: boolean }) {
   return (
-    <article className="group relative flex h-full flex-col border border-line bg-paper transition-colors duration-300 hover:border-ink">
+    <article className="fx-hover group relative flex h-full flex-col border border-line bg-paper hover:border-ink">
       {withPhoto && <PhotoSlot label={course.shortTitle ?? course.title} className="aspect-[4/3]" />}
       <div className="flex flex-1 flex-col p-6 sm:p-7">
         <p className="eyebrow">{labelOf(THEMES, course.theme)}</p>

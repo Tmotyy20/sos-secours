@@ -14,7 +14,7 @@ export function SessionList({ sessions, courseSlug }: { sessions: SessionWithSea
     )
   }
   return (
-    <ul className="divide-y divide-line border-y border-line" data-testid="session-list">
+    <ul data-fx-stagger className="divide-y divide-line border-y border-line" data-testid="session-list">
       {sessions.map((s) => {
         const full = s.seatsLeft === 0 || s.status === 'closed'
         const few = !full && s.seatsLeft <= 3

@@ -25,7 +25,7 @@ export default async function QuotePage({ searchParams }: Props) {
         <div className="lg:col-span-8">
           <QuoteForm type="formation" courses={courses.map((c) => ({ slug: c.slug, title: c.title }))} defaultCourse={selected?.slug} />
         </div>
-        <aside className="space-y-8 text-sm text-ink-soft lg:col-span-4">
+        <aside data-fx-stagger className="space-y-8 text-sm text-ink-soft lg:col-span-4">
           <div className="border-t border-ink pt-6">
             <p className="font-serif text-2xl text-ink">Un besoin plus large ?</p>
             <p className="mt-3">Journée sécurité, postes de secours, création pédagogique : composez un dispositif complet.</p>

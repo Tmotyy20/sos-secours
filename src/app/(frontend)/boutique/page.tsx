@@ -20,11 +20,11 @@ export default async function ShopPage() {
           if (!list.length) return null
           return (
             <section key={cat.value} aria-labelledby={`cat-${cat.value}`}>
-              <h2 id={`cat-${cat.value}`} className="border-b border-ink pb-4 text-3xl">{cat.label}</h2>
-              <ul className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-4">
+              <h2 id={`cat-${cat.value}`} className="fx-reveal border-b border-ink pb-4 text-3xl">{cat.label}</h2>
+              <ul data-fx-stagger className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-4">
                 {list.map((p) => (
                   <li key={p.id}>
-                    <article className="group relative flex h-full flex-col border border-line bg-paper transition-colors hover:border-ink">
+                    <article className="fx-hover group relative flex h-full flex-col border border-line bg-paper hover:border-ink">
                       <PhotoSlot label={p.name} className="aspect-square" />
                       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
                         <h3 className="text-xl leading-tight sm:text-2xl"><Link href={`/boutique/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>

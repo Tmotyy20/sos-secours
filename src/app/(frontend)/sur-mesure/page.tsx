@@ -42,7 +42,7 @@ export default function CustomPage() {
       />
       <Section>
         <SectionHeading eyebrow="Notre démarche" title="Cinq étapes, un interlocuteur" />
-        <ol className="mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="fx-reveal mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((s, i) => (
             <li key={s.title} className="bg-ivory p-6 lg:p-7">
               <span className="font-serif text-3xl text-accent">{String(i + 1).padStart(2, '0')}</span>
@@ -53,12 +53,12 @@ export default function CustomPage() {
         </ol>
       </Section>
       <Section className="bg-ink text-ivory">
-        <div className="max-w-3xl">
+        <div className="fx-reveal max-w-3xl">
           <p className="eyebrow mb-5 text-ivory/60!">Pack sur mesure</p>
           <h2 className="text-title">Six expertises à combiner</h2>
           <p className="mt-6 text-lg text-ivory/75">Choisissez les éléments utiles à votre organisation : nous les assemblons en un seul dispositif, avec un seul interlocuteur.</p>
         </div>
-        <ul className="mt-12 grid gap-px bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="fx-reveal mt-12 grid gap-px bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
           {PACK_COMPONENTS.map((p, i) => (
             <li key={p.value} className="bg-ink p-7">
               <span className="text-xs tracking-[0.2em] text-ivory/50">{String(i + 1).padStart(2, '0')}</span>
@@ -73,7 +73,7 @@ export default function CustomPage() {
           <div className="lg:col-span-4">
             <SectionHeading eyebrow="Votre besoin" title="Décrivez-nous votre projet" intro="Nous vous recontactons sous 24 h ouvrées pour un premier échange." />
           </div>
-          <div className="lg:col-span-8">
+          <div className="fx-reveal lg:col-span-8">
             <QuoteForm type="sur-mesure" />
           </div>
         </div>

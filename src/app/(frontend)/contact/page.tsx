@@ -17,7 +17,7 @@ export default function ContactPage() {
           <div className="lg:hidden"><MapOnConsent /></div>
         </div>
         <aside className="space-y-8 max-lg:order-first lg:col-span-5">
-          <address className="space-y-6 not-italic">
+          <address data-fx-stagger className="space-y-6 not-italic">
             <div className="border-t border-ink pt-5">
               <p className="eyebrow">Adresse</p>
               <p className="mt-2 font-serif text-2xl leading-snug">{SITE.address.street}<br />{SITE.address.postcode} {SITE.address.city}</p>

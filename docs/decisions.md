@@ -43,3 +43,10 @@ Choix pris en autonomie (CLAUDE.md §10) : à chaque fois l'option la plus simpl
 - Effets inspirés de casamomo.at : héros qui zoome et s'efface sous la section suivante, image qui grandit jusqu'au plein écran (scène épinglée), cartes de formation qui glissent avec une légère inclinaison et une colonne plus rapide, objets flottants qui convergent, mots qui s'allument, compteurs, lettres du pied de page en vague.
 - Sans JavaScript ou avec « réduire les animations », tout s'affiche dans son état final.
 - Réversible : retirer `<ScrollFx />` de `page.tsx` fige la page dans son état final.
+
+## 2026-12-03 — Animations étendues à tout le site
+
+- `ScrollFx` déplacé dans `src/components/fx/` et monté une seule fois dans le layout ; il se relance à chaque navigation.
+- Les éléments ne sont masqués que s'ils sont enregistrés par le moteur (sous la ligne de flottaison au chargement) : un contenu ajouté ensuite (filtres du catalogue) reste toujours visible.
+- Effets portés par les composants partagés : en-tête de page qui s'éloigne au défilement, titres qui montent derrière un masque, photos dont le cadre s'ouvre pendant un léger dézoom, cartes qui se soulèvent au survol, listes et grilles révélées en cascade.
+- Les pages gardent leur design actuel ; seule l'accueil suit le test design.md.

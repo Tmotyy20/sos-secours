@@ -131,7 +131,7 @@ export default async function LegalPage({ params }: Props) {
             ))}
           </ul>
         </nav>
-        <div className="max-w-3xl space-y-12 lg:col-span-9">
+        <div data-fx-stagger className="max-w-3xl space-y-12 lg:col-span-9">
           {doc.sections.map(([title, paragraphs], i) => (
             <section key={title}>
               <h2 className="text-3xl"><span className="mr-3 text-accent">{i + 1}.</span>{title}</h2>

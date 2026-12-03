@@ -35,7 +35,7 @@ export default async function SectorPage({ params }: Props) {
             <SectionHeading eyebrow="Enjeux" title={`Ce qui compte dans le ${sector.name === 'Luxe' ? 'luxe' : 'BTP'}`} />
             <PhotoSlot label={sector.slug === 'luxe' ? 'Équipe en boutique' : 'Équipe sur chantier'} className="mt-10 hidden aspect-[4/5] lg:flex" />
           </div>
-          <ol className="divide-y divide-line border-y border-line lg:col-span-7">
+          <ol data-fx-stagger className="divide-y divide-line border-y border-line lg:col-span-7">
             {(sector.challenges ?? []).map((c, i) => (
               <li key={c.id} className="grid gap-3 py-8 sm:grid-cols-[60px_1fr]">
                 <span className="font-serif text-2xl text-accent">{String(i + 1).padStart(2, '0')}</span>
@@ -50,15 +50,15 @@ export default async function SectorPage({ params }: Props) {
       </Section>
       <Section className="border-t border-line">
         <SectionHeading eyebrow="Formations adaptées" title={`Le catalogue pour le ${sector.name === 'Luxe' ? 'luxe' : 'BTP'}`} />
-        <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul data-fx-stagger className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {courses.map((c) => <li key={c.id}><CourseCard course={c} stats={ratings.byCourse.get(c.id)} /></li>)}
         </ul>
       </Section>
       {references.length > 0 && (
         <section className="bg-ivory-deep py-20">
           <Container>
-            <p className="eyebrow">Références du secteur</p>
-            <ul className="mt-8 flex flex-wrap gap-x-10 gap-y-4 font-serif text-3xl text-ink-soft">
+            <p className="fx-reveal eyebrow">Références du secteur</p>
+            <ul data-fx-stagger className="mt-8 flex flex-wrap gap-x-10 gap-y-4 font-serif text-3xl text-ink-soft">
               {references.map((r) => <li key={r.id}>{r.name}</li>)}
             </ul>
             <p className="mt-6 text-xs text-ink-mute">Organisations accompagnées par SOS SECOURS, toutes prestations confondues.</p>

@@ -68,7 +68,7 @@ export default async function CoursePage({ params }: Props) {
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="reveal lg:col-span-7">
               <p className="eyebrow mb-5">{labelOf(THEMES, course.theme)}</p>
-              <h1 className="text-title sm:text-[3.6rem]! sm:leading-[1.04]!">{course.title}</h1>
+              <h1 className="text-title sm:text-[3.6rem]! sm:leading-[1.04]!"><span className="fx-line"><span>{course.title}</span></span></h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{course.summary}</p>
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
                 {[
@@ -103,8 +103,8 @@ export default async function CoursePage({ params }: Props) {
       <Container className="grid gap-14 py-16 sm:py-20 lg:grid-cols-12 lg:gap-12">
         <div className="space-y-16 lg:col-span-7">
           <section aria-labelledby="objectifs">
-            <h2 id="objectifs" className="text-3xl sm:text-4xl">Objectifs</h2>
-            <ul className="mt-6 space-y-3">
+            <h2 id="objectifs" className="fx-reveal text-3xl sm:text-4xl">Objectifs</h2>
+            <ul data-fx-stagger className="mt-6 space-y-3">
               {(course.objectives ?? []).map((o) => (
                 <li key={o.id} className="flex gap-3">
                   <CheckIcon className="mt-1 size-4 shrink-0 text-accent" />
@@ -115,8 +115,8 @@ export default async function CoursePage({ params }: Props) {
           </section>
 
           <section aria-labelledby="programme">
-            <h2 id="programme" className="text-3xl sm:text-4xl">Programme</h2>
-            <ol className="mt-6 divide-y divide-line border-y border-line">
+            <h2 id="programme" className="fx-reveal text-3xl sm:text-4xl">Programme</h2>
+            <ol data-fx-stagger className="mt-6 divide-y divide-line border-y border-line">
               {(course.program ?? []).map((p, i) => (
                 <li key={p.id} className="flex gap-5 py-4">
                   <span className="font-serif text-lg text-accent">{String(i + 1).padStart(2, '0')}</span>
@@ -128,7 +128,7 @@ export default async function CoursePage({ params }: Props) {
 
           <section aria-labelledby="sessions" id="sessions" className="scroll-mt-24">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id="sessions" className="text-3xl sm:text-4xl">Sessions inter-entreprises</h2>
+              <h2 id="sessions" className="fx-reveal text-3xl sm:text-4xl">Sessions inter-entreprises</h2>
               <DemoTag />
             </div>
             <div className="mt-6">
@@ -141,9 +141,9 @@ export default async function CoursePage({ params }: Props) {
           </section>
 
           <section aria-labelledby="infos">
-            <h2 id="infos" className="text-3xl sm:text-4xl">Informations pratiques</h2>
+            <h2 id="infos" className="fx-reveal text-3xl sm:text-4xl">Informations pratiques</h2>
             <p className="mt-3 text-sm text-ink-soft">Informations publiées conformément au référentiel national qualité (Qualiopi).</p>
-            <dl className="mt-8 divide-y divide-line border-y border-line" data-testid="qualiopi-fields">
+            <dl data-fx-stagger className="mt-8 divide-y divide-line border-y border-line" data-testid="qualiopi-fields">
               {qualiopi.map(([k, v]) => (
                 <div key={k} className="grid gap-2 py-5 sm:grid-cols-[200px_1fr] sm:gap-8">
                   <dt className="text-sm font-medium">{k}</dt>
@@ -157,7 +157,7 @@ export default async function CoursePage({ params }: Props) {
         <aside className="lg:col-span-5">
           <div className="space-y-6 lg:sticky lg:top-24">
             <RatingPanel stats={rating} />
-            <div className="border border-ink p-6 sm:p-8">
+            <div className="fx-reveal border border-ink p-6 sm:p-8">
               <p className="font-serif text-2xl">Une question, un groupe, une date ?</p>
               <p className="mt-3 text-sm text-ink-soft">Nous adaptons durée, lieu et contenu à vos équipes. Réponse sous 24 h ouvrées.</p>
               <ButtonLink href={`/devis?formation=${course.slug}`} className="mt-6 w-full" arrow>Demander un devis</ButtonLink>

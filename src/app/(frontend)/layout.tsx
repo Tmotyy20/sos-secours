@@ -7,6 +7,7 @@ import React from 'react'
 import { CartProvider } from '@/components/cart/CartProvider'
 import { DemoBanner } from '@/components/DemoBanner'
 import { Footer } from '@/components/Footer'
+import { ScrollFx } from '@/components/fx/ScrollFx'
 import { Header } from '@/components/Header'
 import { HideOnHome } from '@/components/HideOnHome'
 import './styles.css'
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <HideOnHome>
             <Footer />
           </HideOnHome>
+          <ScrollFx />
         </CartProvider>
       </body>
     </html>

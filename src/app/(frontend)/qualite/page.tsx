@@ -32,7 +32,7 @@ export default async function QualityPage() {
           <SectionHeading eyebrow="Indicateurs de résultats" title="Sur les 12 derniers mois" intro={`Période : ${period}.`} />
           <DemoTag />
         </div>
-        <dl className="mt-12 divide-y divide-line border-y border-line">
+        <dl data-fx-stagger className="mt-12 divide-y divide-line border-y border-line">
           {indicators.map((i) => (
             <div key={i.label} className="grid gap-4 py-8 md:grid-cols-12">
               <dt className="md:col-span-4">
@@ -50,13 +50,13 @@ export default async function QualityPage() {
 
       <Section id="methode" className="scroll-mt-20 bg-paper">
         <SectionHeading eyebrow="Méthode" title="Comment sont calculées les notes" />
-        <ol className="mt-10 grid gap-8 text-sm leading-relaxed text-ink-soft md:grid-cols-2">
+        <ol data-fx-stagger className="mt-10 grid gap-8 text-sm leading-relaxed text-ink-soft md:grid-cols-2">
           <li><span className="font-medium text-ink">1. Un lien par participant.</span> À la clôture d’une session, chaque participant reçoit par e-mail un lien d’évaluation personnel, utilisable une seule fois.</li>
           <li><span className="font-medium text-ink">2. Trois critères notés de 1 à 5.</span> L’équipe et le formateur, le contenu pédagogique, les moyens et le matériel ; un commentaire libre est possible.</li>
           <li><span className="font-medium text-ink">3. Calcul automatique.</span> La note d’une formation est la moyenne des trois critères sur tous les questionnaires complétés des 12 derniers mois.</li>
           <li><span className="font-medium text-ink">4. Seuil de publication.</span> La note n’est affichée qu’à partir de {RATING_THRESHOLD} réponses ; le nombre de réponses, le taux de réponse et la période sont toujours indiqués.</li>
         </ol>
-        <div className="mt-12 overflow-x-auto">
+        <div className="fx-reveal mt-12 overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-left text-sm">
             <caption className="eyebrow mb-4 text-left">Détail par formation</caption>
             <thead>
@@ -85,7 +85,7 @@ export default async function QualityPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-16 lg:grid-cols-2">
+        <div data-fx-stagger className="grid gap-16 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Certification" title="Qualiopi" />
             <p className="mt-6 leading-relaxed text-ink-soft">

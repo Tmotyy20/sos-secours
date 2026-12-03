@@ -16,7 +16,7 @@ export default async function ReferencesPage() {
         intro="Grands groupes, maisons, institutions et entreprises de toutes tailles accompagnés par SOS SECOURS."
       />
       <Container className="py-14 sm:py-20">
-        <ul className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-4" data-testid="references-list">
+        <ul className="fx-reveal grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-4" data-testid="references-list">
           {references.map((r) => (
             <li key={r.id} className="flex min-h-32 items-center justify-center bg-ivory px-5 py-8 text-center font-serif text-2xl leading-tight">{r.name}</li>
           ))}
@@ -25,7 +25,7 @@ export default async function ReferencesPage() {
           {references.length} organisations reprises de la page Références actuelle. Logos et études de cas à intégrer uniquement après accord écrit de chaque organisation.{' '}
           <span className="text-accent">[À CONFIRMER CLIENT : droit d’affichage]</span>
         </p>
-        <div className="mt-16 flex flex-col items-start gap-6 border-t border-ink pt-10 md:flex-row md:items-center md:justify-between">
+        <div className="fx-reveal mt-16 flex flex-col items-start gap-6 border-t border-ink pt-10 md:flex-row md:items-center md:justify-between">
           <p className="max-w-xl font-serif text-3xl">Rejoignez-les : parlons de vos équipes.</p>
           <ButtonLink href="/devis" arrow>Demander un devis</ButtonLink>
         </div>
