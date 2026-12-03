@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { ContactForm } from '@/components/forms/ContactForm'
 import { formatPercent, formatScore } from '@/lib/format'
@@ -9,6 +9,7 @@ import { LEGAL_LINKS, SITE } from '@/lib/site'
 import type { Course } from '@/payload-types'
 
 import { Arch, Circles, Defibrillator, Hands, HeartPulse, Helmet, Memo, Sun } from './Illustrations'
+import { CountUp } from './CountUp'
 import { ScrollWords } from './ScrollWords'
 
 /*
@@ -19,6 +20,17 @@ import { ScrollWords } from './ScrollWords'
 
 const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
   <div className={`mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>
+)
+
+/** Splits a word into letters, each with its index (--i) for staggered animations. */
+const Letters = ({ text, className, delay = 0 }: { text: string; className: string; delay?: number }) => (
+  <>
+    {[...text].map((ch, i) => (
+      <span key={i} className={className} style={{ '--i': i, '--d': `${delay}ms` } as CSSProperties}>
+        {ch === ' ' ? '\u00a0' : ch}
+      </span>
+    ))}
+  </>
 )
 
 const Chip = ({ children, tone = 'dark' }: { children: ReactNode; tone?: 'dark' | 'light' }) => (
@@ -93,27 +105,32 @@ export function WarmHeader() {
 /* ------------------------------------------------------------------ 1. Hero */
 export function WarmHero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-(--w-dark) text-(--w-linen)">
+    <section data-fx="hero" className="sticky top-0 z-0 flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-(--w-dark) text-(--w-linen)">
       {/* Warm light, as if through a window: stands in for the photo or film to come */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10"
-        style={{
-          background:
-            'radial-gradient(60% 70% at 68% 32%, rgba(232,186,140,0.34), transparent 62%), radial-gradient(40% 50% at 20% 85%, rgba(184,58,45,0.22), transparent 70%), linear-gradient(180deg, #2a2520 0%, #1c1b19 75%)',
-        }}
-      />
-      <Arch className="absolute top-[10%] left-1/2 -z-10 h-[78%] -translate-x-[10%] text-(--w-linen)/12" />
+      <div aria-hidden className="fx-hero-bg absolute inset-0">
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(60% 70% at 68% 32%, rgba(232,186,140,0.34), transparent 62%), radial-gradient(40% 50% at 20% 85%, rgba(184,58,45,0.22), transparent 70%), linear-gradient(180deg, #2a2520 0%, #1c1b19 75%)',
+          }}
+        />
+        <Arch className="absolute top-[10%] left-1/2 h-[78%] -translate-x-[10%] text-(--w-linen)/12" />
+      </div>
       <p className="absolute right-5 bottom-5 hidden font-mono text-[10px] tracking-[0.14em] text-(--w-linen)/40 uppercase lg:block">Film à venir · petit groupe en pratique, salle lumineuse</p>
 
-      <Container className="flex flex-1 flex-col pt-28 pb-8 sm:pt-32 lg:pb-10">
-        <p aria-hidden className="reveal font-serif text-[clamp(5rem,19vw,15rem)] leading-[0.85] tracking-[-0.03em] [font-variation-settings:'SOFT'_100,'WONK'_1]">SOS</p>
+      <Container className="fx-hero-content relative flex flex-1 flex-col pt-28 pb-8 sm:pt-32 lg:pb-10">
+        <p aria-hidden className="fx-hero-top overflow-hidden pb-[0.06em] font-serif text-[clamp(5rem,19vw,15rem)] leading-[0.85] tracking-[-0.03em] [font-variation-settings:'SOFT'_100,'WONK'_1]">
+          <Letters text="SOS" className="fx-letter" />
+        </p>
         <div className="flex-1" />
         <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="reveal lg:order-2 lg:col-span-8 lg:text-right" style={{ animationDelay: '150ms' }}>
-            <p aria-hidden className="font-serif text-[clamp(3.6rem,15.5vw,15rem)] leading-[0.85] tracking-[-0.03em] [font-variation-settings:'SOFT'_100,'WONK'_1]">Secours</p>
+          <div className="fx-hero-bottom lg:order-2 lg:col-span-8 lg:text-right">
+            <p aria-hidden className="overflow-hidden pb-[0.06em] font-serif text-[clamp(3.6rem,15.5vw,15rem)] leading-[0.85] tracking-[-0.03em] [font-variation-settings:'SOFT'_100,'WONK'_1]">
+              <Letters text="Secours" className="fx-letter" delay={220} />
+            </p>
           </div>
-          <div className="reveal lg:order-1 lg:col-span-4" style={{ animationDelay: '300ms' }}>
+          <div className="reveal lg:order-1 lg:col-span-4" style={{ animationDelay: '750ms' }}>
             <h1 className="max-w-md font-sans text-[clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-[1.2] font-normal tracking-[-0.01em]">
               Apprendre les gestes qui sauvent, avec calme et assurance.
             </h1>
@@ -131,13 +148,43 @@ export function WarmHero() {
 /* ------------------------------------------------------------------ 2. Manifesto */
 export function Manifesto() {
   return (
-    <section className="bg-(--w-dark) py-28 text-(--w-linen) sm:py-40">
+    <section className="fx-layer bg-(--w-dark) py-28 text-(--w-linen) sm:py-40">
       <Container>
         <ScrollWords
           className="font-sans text-[clamp(2.1rem,1.2rem+4.4vw,5.6rem)] leading-[1.06] tracking-[-0.035em] [--stagger:0] md:[--stagger:5vw]"
           lines={['Entre la rigueur du geste', 'et la douceur de l’accueil,', 'un lieu où l’on apprend', 'à agir, à respirer,', 'à garder son calme.']}
         />
       </Container>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ 2b. Zoom scene */
+export function ZoomScene() {
+  return (
+    <section data-fx="sticky" className="fx-layer h-[230vh] bg-(--w-dark)">
+      <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
+        <div className="fx-zoom-frame relative h-full w-full overflow-hidden bg-[#3a2a22] will-change-transform">
+          <div aria-hidden className="fx-zoom-inner absolute inset-0">
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(55% 65% at 70% 30%, rgba(247,214,170,0.75), transparent 65%), radial-gradient(50% 60% at 15% 90%, rgba(184,58,45,0.55), transparent 70%), linear-gradient(160deg, #6b4a36 0%, #3a2a22 60%, #241c17 100%)',
+              }}
+            />
+            <Arch className="absolute top-[6%] left-[54%] h-[92%] text-(--w-linen)/25" />
+            <HeartPulse className="absolute bottom-[14%] left-[12%] w-[18%] max-w-56 text-(--w-linen)/55" />
+          </div>
+          <div className="fx-zoom-text absolute inset-x-0 bottom-0 p-6 text-(--w-linen) sm:p-10">
+            <p className="max-w-3xl font-sans text-[clamp(2rem,1.2rem+3.6vw,4.6rem)] leading-[1.02] tracking-[-0.04em]">Une salle lumineuse, un petit groupe, du temps pour bien faire.</p>
+          </div>
+          <div className="fx-zoom-tags absolute top-24 right-5 flex gap-1.5 sm:right-10">
+            <span className="rounded-full bg-black/35 px-3 py-1.5 text-xs text-(--w-linen) backdrop-blur">Salle de Trappes</span>
+            <span className="rounded-full bg-black/35 px-3 py-1.5 text-xs text-(--w-linen) backdrop-blur">Mise en situation</span>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
@@ -194,39 +241,51 @@ const SHEETS: Sheet[] = [
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { weekday: 'short', day: '2-digit', month: 'short' }).replace(/\./g, '')
 
+function CourseCard({ sheet: s }: { sheet: Sheet }) {
+  return (
+    <li data-fx="enter" className="fx-card">
+      <Link href={s.href} className="group block">
+        <div className={`relative aspect-[4/3] overflow-hidden rounded-[6px] ${s.panel}`}>
+          <div className="fx-card-media absolute inset-0 flex items-center justify-center">
+            <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_70%_at_70%_20%,rgba(255,255,255,0.14),transparent_70%)]" />
+            <s.Icon className="fx-card-icon relative w-[38%] transition-transform duration-700 ease-out group-hover:scale-110" />
+          </div>
+          <span className="absolute top-4 left-4 rounded-full bg-black/15 px-2.5 py-1 font-mono text-[11px]">{s.short}</span>
+          <span aria-hidden className="absolute right-4 bottom-4 flex size-10 translate-y-3 items-center justify-center rounded-full bg-(--w-linen) text-(--w-dark) opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">↗</span>
+        </div>
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <h3 className="font-sans text-[1.35rem] leading-tight font-normal tracking-[-0.01em]">
+            <span className="underline-offset-[6px] group-hover:underline">{s.title}</span>
+          </h3>
+          <div className="flex flex-wrap gap-1.5 sm:max-w-[58%] sm:justify-end">
+            {s.chips.map((c) => <Chip key={c}>{c}</Chip>)}
+          </div>
+        </div>
+        <p className="mt-3 max-w-md text-[15px] leading-relaxed text-(--w-linen)/65">{s.benefit}</p>
+      </Link>
+    </li>
+  )
+}
+
 export function Courses({ sessions }: { sessions: SessionWithSeats[] }) {
   return (
-    <section id="formations" className="scroll-mt-20 bg-(--w-dark) pb-28 text-(--w-linen) sm:pb-40">
+    <section id="formations" className="fx-layer overflow-x-clip scroll-mt-20 bg-(--w-dark) pb-28 text-(--w-linen) sm:pb-40">
       <Container>
         <div className="flex flex-col gap-6 border-t border-(--w-linen)/15 pt-10 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-sans text-[clamp(3rem,1.8rem+5vw,6.5rem)] leading-[0.95] font-normal tracking-[-0.045em]">Formations</h2>
+          <h2 className="fx-reveal font-sans text-[clamp(3rem,1.8rem+5vw,6.5rem)] leading-[0.95] font-normal tracking-[-0.045em]">Formations</h2>
           <p className="max-w-sm text-[15px] leading-relaxed text-(--w-linen)/65">Des parcours courts et concrets. Durée, public, certification et format : tout est dit avant de réserver.</p>
         </div>
 
-        <ul className="mt-14 grid gap-x-6 gap-y-16 md:grid-cols-2 lg:gap-x-8">
-          {SHEETS.map((s, i) => (
-            <li key={s.title} className={i % 2 === 1 ? 'md:mt-40' : ''}>
-              <Link href={s.href} className="group block">
-                <div className={`relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[6px] ${s.panel}`}>
-                  <s.Icon className="w-[38%] transition-transform duration-700 ease-out group-hover:scale-105 group-hover:-rotate-2" />
-                  <span className="absolute top-4 left-4 rounded-full bg-black/15 px-2.5 py-1 font-mono text-[11px]">{s.short}</span>
-                </div>
-                <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <h3 className="font-sans text-[1.35rem] leading-tight font-normal tracking-[-0.01em]">
-                    <span className="underline-offset-[6px] group-hover:underline">{s.title}</span>
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5 sm:max-w-[58%] sm:justify-end">
-                    {s.chips.map((c) => <Chip key={c}>{c}</Chip>)}
-                  </div>
-                </div>
-                <p className="mt-3 max-w-md text-[15px] leading-relaxed text-(--w-linen)/65">{s.benefit}</p>
-              </Link>
-            </li>
+        <div className="mt-14 grid gap-y-16 md:grid-cols-2 md:gap-x-6 lg:gap-x-8">
+          {[SHEETS.filter((_, i) => i % 2 === 0), SHEETS.filter((_, i) => i % 2 === 1)].map((col, c) => (
+            <ul key={c} data-fx={c === 1 ? 'view' : undefined} className={`space-y-16 md:space-y-24 ${c === 1 ? 'fx-col-fast md:pt-40' : ''}`}>
+              {col.map((s) => <CourseCard key={s.title} sheet={s} />)}
+            </ul>
           ))}
-        </ul>
+        </div>
 
         {/* Next dates: direct access */}
-        <div id="sessions" className="mt-28 scroll-mt-24 rounded-[6px] bg-(--w-linen)/[0.05] p-5 sm:p-8">
+        <div id="sessions" className="fx-reveal mt-28 scroll-mt-24 rounded-[6px] bg-(--w-linen)/[0.05] p-5 sm:p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h3 className="font-sans text-[1.7rem] font-normal tracking-[-0.02em]">Prochaines dates</h3>
             <p className="font-mono text-[11px] text-(--w-linen)/50">Sessions inter-entreprises · Trappes (78)</p>
@@ -260,19 +319,33 @@ export function Courses({ sessions }: { sessions: SessionWithSeats[] }) {
 }
 
 /* ------------------------------------------------------------------ 4. Statement */
+const float = (x: string, y: string, r: string, s0 = 0.3) => ({ '--x': x, '--y': y, '--r': r, '--s0': s0 }) as CSSProperties
+
 export function Statement() {
   return (
-    <section className="relative overflow-hidden bg-(--w-dark) py-32 text-(--w-linen) sm:py-48">
-      <HeartPulse className="warm-float absolute top-[12%] left-[8%] w-20 text-(--w-accent) sm:w-28" />
-      <Hands className="warm-float absolute right-[10%] bottom-[14%] w-20 text-[#a9c7b5] [animation-delay:-3s] sm:w-28" />
-      <Defibrillator className="warm-float absolute top-[18%] right-[22%] hidden w-16 text-(--w-linen)/40 [animation-delay:-5s] md:block" />
-      <Container>
-        <p className="relative text-center font-sans text-[clamp(2.4rem,1.4rem+5vw,6.2rem)] leading-[1] tracking-[-0.045em]">
-          Garder son calme.
-          <br />
-          <span className="text-(--w-linen)/55">Sauver, simplement.</span>
-        </p>
-      </Container>
+    <section data-fx="sticky" className="fx-layer h-[210vh] bg-(--w-dark) text-(--w-linen)">
+      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
+        <Arch aria-hidden className="fx-float absolute top-1/2 left-1/2 h-[70%] -translate-x-1/2 -translate-y-1/2 text-(--w-linen)/10" />
+        <div className="fx-float absolute top-[14%] left-[8%] w-20 sm:w-32" style={float('-30vw', '-20vh', '-40deg', 0.2)}>
+          <HeartPulse className="warm-float w-full text-(--w-accent)" />
+        </div>
+        <div className="fx-float absolute right-[9%] bottom-[13%] w-20 sm:w-32" style={float('30vw', '25vh', '35deg', 0.25)}>
+          <Hands className="warm-float w-full text-[#a9c7b5] [animation-delay:-3s]" />
+        </div>
+        <div className="fx-float absolute top-[16%] right-[20%] hidden w-20 md:block" style={float('20vw', '-30vh', '50deg', 0.2)}>
+          <Defibrillator className="warm-float w-full text-(--w-linen)/45 [animation-delay:-5s]" />
+        </div>
+        <div className="fx-float absolute bottom-[16%] left-[22%] hidden w-16 md:block" style={float('-25vw', '30vh', '-30deg', 0.2)}>
+          <Helmet className="warm-float w-full text-(--w-linen)/35 [animation-delay:-2s]" />
+        </div>
+        <Container>
+          <p className="fx-statement-text relative text-center font-sans text-[clamp(2.4rem,1.4rem+5vw,6.2rem)] leading-[1] tracking-[-0.045em]">
+            Garder son calme.
+            <br />
+            <span className="text-(--w-linen)/55">Sauver, simplement.</span>
+          </p>
+        </Container>
+      </div>
     </section>
   )
 }
@@ -280,22 +353,24 @@ export function Statement() {
 /* ------------------------------------------------------------------ 5. Human voice */
 export function Voice() {
   return (
-    <section id="equipe" className="scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
+    <section id="equipe" className="fx-layer scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
       <Container>
         <ScrollWords
           as="blockquote"
-          dim="opacity-20"
+          min={0.12}
           className="font-sans text-[clamp(2.1rem,1.2rem+4.4vw,5.6rem)] leading-[1.06] tracking-[-0.035em] [--stagger:0] md:[--stagger:5vw]"
           lines={['Je crois qu’un geste', 'appris dans le calme', 'reste pour la vie.']}
         />
         <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] bg-(--w-sand) lg:col-span-7">
-            <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(70% 80% at 30% 20%, rgba(232,186,140,0.45), transparent 70%)' }} />
-            <Helmet className="absolute bottom-[12%] left-[10%] w-[22%] text-(--w-dark)/25" />
-            <HeartPulse className="absolute top-[14%] right-[12%] w-[18%] text-(--w-accent)/45" />
+          <div data-fx="enter" className="fx-grow relative aspect-[4/3] overflow-hidden bg-(--w-sand) lg:col-span-7">
+            <div aria-hidden className="fx-grow-inner absolute inset-0">
+              <div className="absolute inset-0" style={{ background: 'radial-gradient(70% 80% at 30% 20%, rgba(232,186,140,0.45), transparent 70%)' }} />
+              <Helmet className="absolute bottom-[12%] left-[10%] w-[22%] text-(--w-dark)/25" />
+              <HeartPulse className="absolute top-[14%] right-[12%] w-[18%] text-(--w-accent)/45" />
+            </div>
             <p className="absolute right-5 bottom-5 font-mono text-[10px] tracking-[0.14em] text-(--w-dark)/45 uppercase">Portrait à venir · le formateur en séance</p>
           </div>
-          <div className="lg:col-span-5">
+          <div className="fx-reveal lg:col-span-5" style={{ '--d': '150ms' } as CSSProperties}>
             <p className="text-lg leading-relaxed text-(--w-ink2)">
               Avant de former, j’ai passé des années au contact de l’urgence. Ce que j’y ai appris, je le transmets simplement : des gestes clairs, répétés sans pression jusqu’à devenir des réflexes.
             </p>
@@ -340,17 +415,17 @@ const PILLARS = [
 
 export function Pillars() {
   return (
-    <section className="bg-(--w-linen) pb-28 text-(--w-dark) sm:pb-40">
+    <section className="fx-layer bg-(--w-linen) pb-28 text-(--w-dark) sm:pb-40">
       <Container>
         <div className="flex items-end justify-between gap-6 border-t border-(--w-line) pt-10">
-          <h2 className="font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Notre pédagogie</h2>
+          <h2 className="fx-reveal font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Notre pédagogie</h2>
           <p className="hidden max-w-xs text-[15px] text-(--w-ink2) md:block">Trois principes, appliqués à chaque session, quel que soit le public.</p>
         </div>
         <ol className="mt-12 grid gap-3 md:grid-cols-3">
           {PILLARS.map((p, i) => (
-            <li key={p.title} className={`flex min-h-[26rem] flex-col justify-between rounded-[6px] p-6 sm:p-7 ${p.card}`}>
+            <li key={p.title} className={`fx-reveal group flex min-h-[26rem] flex-col justify-between rounded-[6px] p-6 transition-[border-radius] duration-500 hover:rounded-[28px] sm:p-7 ${p.card}`} style={{ '--d': `${i * 140}ms` } as CSSProperties}>
               <div className="flex items-start justify-between">
-                <p.Icon className={`w-24 ${p.accent}`} />
+                <p.Icon className={`w-24 transition-transform duration-700 group-hover:scale-110 group-hover:rotate-6 ${p.accent}`} />
                 <span className="flex size-7 items-center justify-center rounded-[4px] bg-black/15 font-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
               </div>
               <div>
@@ -380,12 +455,12 @@ export function Reviews({ global, outcomes }: { global: RatingStats; outcomes: {
     { v: global.responseRate != null ? formatPercent(global.responseRate) : '—', l: 'Taux de réponse', n: 'Questionnaires de fin de session' },
   ]
   return (
-    <section id="avis" className="scroll-mt-20 bg-(--w-sand) py-28 text-(--w-dark) sm:py-40">
+    <section id="avis" className="fx-layer scroll-mt-20 bg-(--w-sand) py-28 text-(--w-dark) sm:py-40">
       <Container>
-        <h2 className="font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Ils en parlent</h2>
+        <h2 className="fx-reveal font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Ils en parlent</h2>
         <ul className="mt-14 grid gap-3 lg:grid-cols-3">
           {QUOTES.map((q, i) => (
-            <li key={q.who} className={`flex flex-col justify-between rounded-[6px] bg-(--w-linen) p-7 ${i === 1 ? 'lg:mt-16' : ''}`}>
+            <li key={q.who} className={`fx-reveal flex flex-col justify-between rounded-[6px] bg-(--w-linen) p-7 ${i === 1 ? 'lg:mt-16' : ''}`} style={{ '--d': `${i * 140}ms` } as CSSProperties}>
               <p className="font-serif text-[1.45rem] leading-[1.35] tracking-[-0.01em] [font-variation-settings:'SOFT'_100]">« {q.text} »</p>
               <p className="mt-8 text-sm">
                 <span className="font-medium">{q.who}</span> <span className="text-(--w-ink2)">· {q.role}</span>
@@ -396,7 +471,7 @@ export function Reviews({ global, outcomes }: { global: RatingStats; outcomes: {
         <dl className="mt-20 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-(--w-dark)/15 pt-10 lg:grid-cols-4">
           {figures.map((f) => (
             <div key={f.l}>
-              <dd className="font-mono text-[clamp(2rem,1.4rem+2vw,3.2rem)] leading-none tracking-[-0.04em]">{f.v}</dd>
+              <CountUp value={f.v} className="font-mono text-[clamp(2rem,1.4rem+2vw,3.2rem)] leading-none tracking-[-0.04em]" />
               <dt className="mt-3 text-sm font-medium">{f.l}</dt>
               <p className="mt-1 text-xs text-(--w-ink2)">{f.n}</p>
             </div>
@@ -416,13 +491,13 @@ export function Reviews({ global, outcomes }: { global: RatingStats; outcomes: {
 export function WhereContact() {
   const zones = ['Trappes & Yvelines', 'Paris & Île-de-France', 'Partout en France, sur site']
   return (
-    <section id="contact" className="scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
+    <section id="contact" className="fx-layer scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
       <Container className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h2 className="font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Où nous intervenons</h2>
+          <h2 className="fx-reveal font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Où nous intervenons</h2>
           <ul className="mt-10 border-t border-(--w-line)">
             {zones.map((z, i) => (
-              <li key={z} className="flex items-baseline gap-4 border-b border-(--w-line) py-5">
+              <li key={z} className="fx-reveal flex items-baseline gap-4 border-b border-(--w-line) py-5" style={{ '--d': `${i * 120}ms` } as CSSProperties}>
                 <span className="font-mono text-xs text-(--w-accent)">{String(i + 1).padStart(2, '0')}</span>
                 <span className="font-sans text-[clamp(1.4rem,1.1rem+1.2vw,2.2rem)] tracking-[-0.02em]">{z}</span>
               </li>
@@ -440,7 +515,7 @@ export function WhereContact() {
             </div>
           </dl>
         </div>
-        <div className="rounded-[6px] bg-(--w-sand) p-6 sm:p-8 lg:col-span-6">
+        <div className="fx-reveal rounded-[6px] bg-(--w-sand) p-6 sm:p-8 lg:col-span-6" style={{ '--d': '200ms' } as CSSProperties}>
           <p className="font-sans text-[1.6rem] tracking-[-0.02em]">Une question ? Écrivez-nous.</p>
           <p className="mt-2 mb-8 text-sm text-(--w-ink2)">Réponse en moins de 24 h, du lundi au vendredi.</p>
           <ContactForm />
@@ -453,7 +528,7 @@ export function WhereContact() {
 /* ------------------------------------------------------------------ Footer */
 export function WarmFooter() {
   return (
-    <footer className="overflow-hidden bg-(--w-accent) pt-16 text-(--w-linen)">
+    <footer className="fx-layer overflow-hidden bg-(--w-accent) pt-16 text-(--w-linen)">
       <Container className="grid gap-10 sm:grid-cols-3">
         <div>
           <NumberTag n={1} label="Menu" />
@@ -474,8 +549,8 @@ export function WarmFooter() {
           <p className="mt-3 text-sm opacity-80">{SITE.address.street}<br />{SITE.address.postcode} {SITE.address.city}</p>
         </div>
       </Container>
-      <p aria-hidden className="mt-10 -mb-[0.2em] text-center font-serif text-[min(14.5vw,19rem)] leading-[0.9] tracking-[-0.03em] whitespace-nowrap select-none [font-variation-settings:'SOFT'_100,'WONK'_1]">
-        SOS Secours
+      <p aria-hidden data-fx="bottom" className="mt-10 -mb-[0.2em] text-center font-serif text-[min(14.5vw,19rem)] leading-[0.9] tracking-[-0.03em] whitespace-nowrap select-none [font-variation-settings:'SOFT'_100,'WONK'_1]">
+        <Letters text="SOS Secours" className="fx-wave" />
       </p>
       <div className="relative bg-(--w-accent)">
         <Container className="flex flex-col gap-3 border-t border-(--w-linen)/20 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">

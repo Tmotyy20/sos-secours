@@ -1,62 +1,34 @@
-'use client'
-
-import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 
 /**
- * Large statement whose words light up one by one while it scrolls into view.
- * Lines are staggered (each one starts a little further right on wide screens).
- * With reduced motion, every word is shown at full strength.
+ * Large statement whose words light up in a soft gradient while it scrolls into view
+ * (progress `--p` set by ScrollFx, mode "words"). Lines are staggered on wide screens.
+ * Without JS, `--p` falls back to 1: the text is fully visible.
  */
 export function ScrollWords({
   lines,
   as: Tag = 'p',
   className = '',
-  dim = 'opacity-25',
+  min = 0.15,
 }: {
   lines: string[]
   as?: 'p' | 'h2' | 'blockquote'
   className?: string
-  dim?: string
+  min?: number
 }) {
-  const ref = useRef<HTMLElement>(null)
   const words = lines.map((l) => l.split(' '))
   const total = words.flat().length
-  const [lit, setLit] = useState(total)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const r = el.getBoundingClientRect()
-      const vh = window.innerHeight
-      // 0 when the block enters the lower part of the screen, 1 when it reaches the upper third
-      const p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (r.height + vh * 0.25)))
-      setLit(Math.round(p * total))
-    }
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      cancelAnimationFrame(frame)
-    }
-  }, [total])
-
+  const spread = 3 // words in the gradient between dim and lit
   let index = 0
   return (
-    <Tag ref={ref as never} className={className}>
+    <Tag data-fx="words" className={className}>
       {words.map((line, li) => (
         <span key={li} className="block" style={{ paddingLeft: `calc(var(--stagger, 0) * ${li})` }}>
           {line.map((w, wi) => {
-            const on = index++ < lit
+            const i = index++
+            const style = { opacity: `clamp(${min}, calc((var(--p, 1) * ${total + spread} - ${i}) / ${spread}), 1)` } as CSSProperties
             return (
-              <span key={wi} className={`transition-opacity duration-500 ${on ? 'opacity-100' : dim}`}>
+              <span key={wi} style={style}>
                 {w}
                 {wi < line.length - 1 ? ' ' : ''}
               </span>

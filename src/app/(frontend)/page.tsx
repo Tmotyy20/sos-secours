@@ -12,8 +12,10 @@ import {
   WarmFooter,
   WarmHeader,
   WarmHero,
+  ZoomScene,
   WhereContact,
 } from '@/components/home/warm/Sections'
+import { ScrollFx } from '@/components/home/warm/ScrollFx'
 import { getHomeData } from '@/lib/home'
 import { getUpcomingSessions } from '@/lib/queries'
 
@@ -29,6 +31,7 @@ export default async function HomePage() {
       <WarmHeader />
       <WarmHero />
       <Manifesto />
+      <ZoomScene />
       <Courses sessions={sessions.filter((s) => s.seatsLeft > 0).slice(0, 5)} />
       <Statement />
       <Voice />
@@ -36,6 +39,7 @@ export default async function HomePage() {
       <Reviews global={ratings.global} outcomes={outcomes} />
       <WhereContact />
       <WarmFooter />
+      <ScrollFx />
     </div>
   )
 }
