@@ -14,6 +14,7 @@ const only = process.argv.slice(4)
 
 export const PAGES = [
   ['accueil', '/'],
+  ['accueil-direction-a', '/directions/a'],
   ['accueil-direction-b', '/directions/b'],
   ['catalogue', '/formations'],
   ['fiche-formation', '/formations/sst-sauveteur-secouriste-du-travail'],

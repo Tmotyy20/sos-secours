@@ -31,7 +31,7 @@ test.describe('Public site', () => {
   const PAGES = [
     '/', '/formations', '/formations/sst-sauveteur-secouriste-du-travail', '/formations/sst-sauveteur-secouriste-du-travail/inscription',
     '/sur-mesure', '/secteurs/luxe', '/secteurs/btp', '/references', '/qualite', '/contact', '/devis',
-    '/boutique', '/boutique/resqme', '/boutique/panier', '/informations/mentions-legales', '/directions/b',
+    '/boutique', '/boutique/resqme', '/boutique/panier', '/informations/mentions-legales', '/directions/a', '/directions/b',
   ]
   for (const path of PAGES) {
     test(`renders ${path} without horizontal scroll`, async ({ page }) => {

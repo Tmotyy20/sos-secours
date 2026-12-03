@@ -118,3 +118,32 @@
 .direction-b {
   --font-serif: 'Newsreader Variable', Newsreader, Georgia, serif;
 }
+
+/*
+ * Direction C « Éditoriale » (design.md): warm linen palette, Fraunces titles,
+ * JetBrains Mono for practical data. Scoped to the home page; header and footer keep the shared tokens.
+ */
+.direction-c {
+  --color-ivory: #f7f5f0;
+  --color-ivory-deep: #efece4;
+  --color-paper: #fbfaf6;
+  --color-line: #dcd7cc;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #5e5a52;
+  --color-ink-mute: #5e5a52;
+  --color-accent: #b83a2d;
+  --color-accent-strong: #9a2f24;
+  --color-success: #3b5a4a;
+  --font-serif: 'Fraunces Variable', Fraunces, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+
+.direction-c h1,
+.direction-c h2,
+.direction-c h3,
+.direction-c .font-serif {
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  font-optical-sizing: auto;
+}
