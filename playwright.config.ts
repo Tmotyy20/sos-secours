@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 import 'dotenv/config'
 
-const baseURL = process.env.E2E_BASE_URL || 'http://localhost:3100'
+const baseURL = process.env.E2E_BASE_URL || 'http://localhost:3200'
 
 /**
  * Every lot is checked on a phone and on a desktop (CLAUDE.md §10).

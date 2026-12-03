@@ -20,10 +20,10 @@ pnpm install
 
 ```bash
 docker compose up -d db mailpit   # base + boîte de test
-pnpm dev                          # http://localhost:3100
+pnpm dev                          # http://localhost:3200
 ```
 
-- Site : http://localhost:3100 · Back-office : http://localhost:3100/admin
+- Site : http://localhost:3200 · Back-office : http://localhost:3200/admin
 - E-mails capturés : http://localhost:8025/mail/
 - La base `sos_secours_dev` reçoit le schéma automatiquement.
 
