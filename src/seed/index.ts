@@ -250,6 +250,7 @@ for (const [index, [slug, date, attendees]] of PAST.entries()) {
   await payload.create({
     collection: 'registrations',
     data: {
+      createdAt: new Date('2026-11-02T10:12:00Z').toISOString(),
       session: s.id,
       course: courseIds['mac-sst-maintien-et-actualisation'],
       status: 'confirmed',
@@ -267,6 +268,10 @@ log(`${upcoming.length} upcoming + ${PAST.length} completed sessions, ${evaluati
 
 // --- Registrations on upcoming sessions ---------------------------------------------------
 const STATUSES = ['confirmed', 'confirmed', 'new', 'confirmed', 'cancelled'] as const
+/** Demo requests are spread over the past weeks (relative to the seed run). */
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000 - Math.floor(rand() * 8) * 3_600_000).toISOString()
+const QUOTE_AGE: Record<string, [number, number]> = { new: [0, 3], 'in-progress': [4, 10], sent: [8, 21], won: [20, 45], lost: [20, 45] }
+
 let registrations = 0
 for (const [i, s] of upcoming.entries()) {
   const c = COURSES.find((x) => x.slug === s.slug)!
@@ -278,9 +283,11 @@ for (const [i, s] of upcoming.entries()) {
   while (filled < target) {
     const size = Math.min(target - filled, 1 + Math.floor(rand() * 3))
     const contact = person()
+    const createdAt = daysAgo(1 + Math.floor(rand() * 40))
     await payload.create({
       collection: 'registrations',
       data: {
+        createdAt,
         session: s.id,
         course: courseIds[s.slug],
         status: STATUSES[(i + n) % STATUSES.length] === 'cancelled' && n === 0 ? 'confirmed' : STATUSES[(i + n) % STATUSES.length],
@@ -289,7 +296,7 @@ for (const [i, s] of upcoming.entries()) {
         contactName: contact.name,
         contactEmail: contact.email,
         participants: Array.from({ length: size }, () => person()),
-        cgvAcceptedAt: new Date().toISOString(),
+        cgvAcceptedAt: createdAt,
         isDemo: true,
       },
     })
@@ -324,9 +331,11 @@ const QUOTES = [
 
 for (const q of QUOTES) {
   const contact = person()
+  const [min, max] = QUOTE_AGE[q.status]
   await payload.create({
     collection: 'quote-requests',
     data: {
+      createdAt: daysAgo(min + Math.floor(rand() * (max - min + 1))),
       type: q.type,
       status: q.status,
       sector: q.sector,

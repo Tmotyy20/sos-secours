@@ -21,15 +21,15 @@ export default async function ShopPage() {
           return (
             <section key={cat.value} aria-labelledby={`cat-${cat.value}`}>
               <h2 id={`cat-${cat.value}`} className="border-b border-ink pb-4 text-3xl">{cat.label}</h2>
-              <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-4">
                 {list.map((p) => (
                   <li key={p.id}>
                     <article className="group relative flex h-full flex-col border border-line bg-paper transition-colors hover:border-ink">
                       <PhotoSlot label={p.name} className="aspect-square" />
-                      <div className="flex flex-1 flex-col p-5">
-                        <h3 className="text-2xl leading-tight"><Link href={`/boutique/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
-                        <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{p.summary.replace(/\[À CONFIRMER CLIENT[^\]]*\]/, 'Description à venir.')}</p>
-                        <div className="mt-auto flex items-baseline justify-between gap-3 pt-5">
+                      <div className="flex flex-1 flex-col p-3.5 sm:p-5">
+                        <h3 className="text-xl leading-tight sm:text-2xl"><Link href={`/boutique/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>
+                        <p className="mt-2 line-clamp-2 text-sm text-ink-soft max-sm:hidden">{p.summary.replace(/\[À CONFIRMER CLIENT[^\]]*\]/, 'Description à venir.')}</p>
+                        <div className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 pt-3 text-sm sm:pt-5 sm:text-base">
                           <Price product={p} />
                           {p.minQuantity && p.minQuantity > 1 ? <span className="text-xs text-ink-mute">Min. {p.minQuantity}</span> : null}
                         </div>

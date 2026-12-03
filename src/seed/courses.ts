@@ -15,7 +15,7 @@ const FUNDING =
   'Prise en charge possible par votre OPCO ou dans le cadre du plan de développement des compétences, selon vos critères d’éligibilité : à vérifier auprès de votre financeur. Aucun financement n’est acquis d’avance. Formation non éligible au CPF : [À CONFIRMER CLIENT].'
 
 const ACCESS_DELAY =
-  'Inter-entreprises : inscription possible jusqu’à 7 jours avant la session, dans la limite des places disponibles. Intra-entreprise : réponse sous 24 h ouvrées, session planifiée selon vos disponibilités. Convention de formation adressée au plus tard une semaine avant le début.'
+  'Inter-entreprises : inscription possible jusqu’à [À CONFIRMER CLIENT : délai] avant la session, dans la limite des places disponibles. Intra-entreprise : réponse sous 24 h ouvrées, session planifiée selon vos disponibilités. Convention de formation adressée au plus tard une semaine avant le début.'
 
 const PRESENTIAL =
   'Présentiel. Inter-entreprises dans nos locaux de Trappes (78) ou intra-entreprise sur votre site (salle et espace adapté fournis par vos soins). Session maintenue à partir de 6 participants.'

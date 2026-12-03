@@ -159,7 +159,7 @@ export default async function CoursePage({ params }: Props) {
             <RatingPanel stats={rating} />
             <div className="border border-ink p-6 sm:p-8">
               <p className="font-serif text-2xl">Une question, un groupe, une date ?</p>
-              <p className="mt-3 text-sm text-ink-soft">Nous adaptons durée, lieu et contenu à vos équipes. Réponse sous 24 h ouvrées.</p>
+              <p className="mt-3 text-sm text-ink-soft">Nous adaptons durée, lieu et contenu à vos équipes. Réponse sous 24 h ouvrées.</p>
               <ButtonLink href={`/devis?formation=${course.slug}`} className="mt-6 w-full" arrow>Demander un devis</ButtonLink>
             </div>
             {references.length > 0 && (

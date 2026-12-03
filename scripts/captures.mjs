@@ -2,6 +2,8 @@
  * Full-page screenshots of the main pages, on a phone and a desktop.
  * Usage: node scripts/captures.mjs [baseURL] [outDir] [page names...]
  * Behind Caddy, BASIC_AUTH_USER / BASIC_AUTH_PASSWORD are read from the environment.
+ * The dashboard capture logs in with SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD: run with `node --env-file=.env`.
+ * Run `pnpm seed` first so the demo evaluation link is still unused.
  */
 import { chromium, devices } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
@@ -28,7 +30,24 @@ export const PAGES = [
   ['contact', '/contact'],
   ['evaluation', '/evaluation/demo-sst-7c41e9a2b85f'],
   ['mentions-legales', '/informations/mentions-legales'],
+  ['dashboard', '/dashboard'],
 ]
+
+/** Steps run before some captures (fill the quote cart, log in). */
+const PREPARE = {
+  'panier-devis': async (page) => {
+    for (const slug of ['resqme', 'defibrillateur-defibtech-lifeline']) {
+      const res = await page.goto(base + '/boutique/' + slug)
+      if (res?.ok()) await page.getByRole('button', { name: 'Ajouter au panier de devis' }).click()
+    }
+  },
+  dashboard: async (page) => {
+    const res = await page.request.post(base + '/api/users/login', {
+      data: { email: process.env.SEED_ADMIN_EMAIL, password: process.env.SEED_ADMIN_PASSWORD },
+    })
+    if (!res.ok()) throw new Error(`Dashboard login failed (${res.status()}): set SEED_ADMIN_* (node --env-file=.env)`)
+  },
+}
 
 mkdirSync(out, { recursive: true })
 const auth = process.env.BASIC_AUTH_PASSWORD && !base.includes(':3200')
@@ -45,6 +64,7 @@ for (const [profile, options] of profiles) {
   const page = await context.newPage()
   for (const [name, path] of PAGES) {
     if (only.length && !only.includes(name)) continue
+    await PREPARE[name]?.(page)
     await page.goto(base + path, { waitUntil: 'networkidle' })
     await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' })
     await page.evaluate(() => document.fonts.ready)

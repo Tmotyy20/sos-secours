@@ -52,7 +52,7 @@ const DOCS: Record<string, Doc> = {
         'Les sessions sont maintenues à partir de 6 inscrits. En deçà, SOS SECOURS peut annuler la session ou la maintenir sur une base de facturation de 6 participants.',
       ]],
       ['Retard de paiement', ['Pénalités égales à deux fois le taux de l’intérêt légal, indemnité forfaitaire de recouvrement de 40 euros.']],
-      ['Responsabilité', ['La responsabilité de SOS SECOURS est limitée au prix payé. L’indisponibilité d’un formateur constatée moins de 48 heures avant la session constitue un empêchement majeur : la session est reprogrammée.']],
+      ['Responsabilité', ['La responsabilité de SOS SECOURS est limitée au prix payé. L’indisponibilité d’un formateur constatée moins de 48 heures avant la session constitue un empêchement majeur : la session est reprogrammée.']],
       ['Droit applicable', ['Droit français. Tribunal compétent : Versailles.']],
       ['Vente de matériel', [`${TBC('CGV matériel distinctes ; si vente à des particuliers : droit de rétractation et médiateur de la consommation')}.`]],
     ],

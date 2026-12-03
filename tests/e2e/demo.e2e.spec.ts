@@ -10,7 +10,7 @@ import { expectMail } from '../helpers/mailpit'
  */
 test.describe('Demo scenario', () => {
   test.describe.configure({ mode: 'serial' })
-  test.skip(!!process.env.E2E_BASE_URL, 'Needs the local seeded database')
+  test.skip(!!process.env.E2E_BASE_URL && !process.env.E2E_DEMO, 'Uses up the demo link: reseed the target, then set E2E_DEMO=1')
 
   const run = Date.now()
   const contactEmail = `demo-${run}@exemple.test`

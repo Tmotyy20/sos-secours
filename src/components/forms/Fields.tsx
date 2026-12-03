@@ -90,7 +90,7 @@ export function Honeypot() {
 export function Submit({ children }: { children: ReactNode }) {
   const { pending } = useFormStatus()
   return (
-    <Button type="submit" disabled={pending} arrow={!pending} className="w-full sm:w-auto">
+    <Button type="submit" disabled={pending} arrow={!pending} className="w-full sm:w-auto sm:whitespace-nowrap">
       {pending ? 'Envoi en cours…' : children}
     </Button>
   )

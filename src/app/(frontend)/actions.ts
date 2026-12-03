@@ -69,7 +69,7 @@ export async function submitQuote(_prev: FormState, form: FormData): Promise<For
   ].filter(Boolean) as string[]
   await sendMail(payload, d.email, `${subject} · SOS SECOURS`, 'Nous avons bien reçu votre demande', [
     `Bonjour ${d.contactName},`,
-    `Merci pour votre demande. Un conseiller SOS SECOURS vous répond sous 24 h ouvrées.`,
+    `Merci pour votre demande. Un conseiller SOS SECOURS vous répond sous 24 h ouvrées.`,
     ...details,
     `Pour toute précision : ${SITE.phone} · ${SITE.email}`,
   ])
@@ -78,7 +78,7 @@ export async function submitQuote(_prev: FormState, form: FormData): Promise<For
     ...details,
   ], { href: absoluteUrl('/dashboard', await origin()), label: 'Ouvrir le tableau de bord' })
 
-  return { status: 'success', message: `Merci ${d.contactName}. Votre demande est enregistrée : nous vous répondons sous 24 h ouvrées. Un e-mail de confirmation vient de vous être envoyé.` }
+  return { status: 'success', message: `Merci ${d.contactName}. Votre demande est enregistrée : nous vous répondons sous 24 h ouvrées. Un e-mail de confirmation vient de vous être envoyé.` }
 }
 
 /* ------------------------------------------------------------------ Shop quote cart */
@@ -124,7 +124,7 @@ export async function submitCartQuote(_prev: FormState, form: FormData): Promise
   const summary = lines.map((l) => `${l.quantity} × ${l.product.name}${l.product.reference ? ` (réf. ${l.product.reference})` : ''}`)
   await sendMail(payload, d.email, 'Votre demande de devis matériel · SOS SECOURS', 'Nous avons bien reçu votre demande de devis', [
     `Bonjour ${d.contactName},`,
-    'Voici le matériel demandé. Nous vous adressons un devis détaillé sous 24 h ouvrées. Aucun paiement n’est demandé en ligne.',
+    'Voici le matériel demandé. Nous vous adressons un devis détaillé sous 24 h ouvrées. Aucun paiement n’est demandé en ligne.',
     ...summary,
   ])
   await sendMail(payload, NOTIFY_EMAIL, `[Boutique] ${d.company} · ${lines.length} produit(s)`, 'Nouvelle demande de devis matériel', [
@@ -132,7 +132,7 @@ export async function submitCartQuote(_prev: FormState, form: FormData): Promise
     ...summary,
     ...(d.message ? [`Message : ${d.message}`] : []),
   ])
-  return { status: 'success', message: `Merci ${d.contactName}. Votre demande de devis est enregistrée : vous recevrez un devis détaillé sous 24 h ouvrées.` }
+  return { status: 'success', message: `Merci ${d.contactName}. Votre demande de devis est enregistrée : vous recevrez un devis détaillé sous 24 h ouvrées.` }
 }
 
 /* ------------------------------------------------------------------ Contact */
@@ -148,14 +148,14 @@ export async function submitContact(_prev: FormState, form: FormData): Promise<F
   })
   await sendMail(payload, d.email, 'Votre message · SOS SECOURS', 'Nous avons bien reçu votre message', [
     `Bonjour ${d.name},`,
-    'Merci pour votre message. Nous vous répondons sous 24 h ouvrées.',
+    'Merci pour votre message. Nous vous répondons sous 24 h ouvrées.',
     `Objet : ${d.subject}`,
   ])
   await sendMail(payload, NOTIFY_EMAIL, `[Contact] ${d.subject}`, 'Nouveau message de contact', [
     `${d.name}${d.company ? ` (${d.company})` : ''}, ${d.email}${d.phone ? `, ${d.phone}` : ''}`,
     d.message,
   ])
-  return { status: 'success', message: `Merci ${d.name}. Votre message est bien parvenu à notre équipe : réponse sous 24 h ouvrées.` }
+  return { status: 'success', message: `Merci ${d.name}. Votre message est bien parvenu à notre équipe : réponse sous 24 h ouvrées.` }
 }
 
 /* ------------------------------------------------------------------ Registration */

@@ -19,7 +19,7 @@ export default async function QuotePage({ searchParams }: Props) {
       <PageHero
         eyebrow="Devis"
         title={selected ? <>Devis : {selected.shortTitle ?? selected.title}</> : 'Demander un devis'}
-        intro="Quelques informations suffisent : nous revenons vers vous sous 24 h ouvrées avec une proposition adaptée."
+        intro="Quelques informations suffisent : nous revenons vers vous sous 24 h ouvrées avec une proposition adaptée."
       />
       <Container className="grid gap-14 py-14 sm:py-20 lg:grid-cols-12">
         <div className="lg:col-span-8">

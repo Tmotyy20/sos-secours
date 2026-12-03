@@ -29,7 +29,7 @@ export function HeroA() {
             <ButtonLink href="/devis" arrow>Demander un devis</ButtonLink>
             <ButtonLink href="/formations" variant="secondary">Voir les formations</ButtonLink>
           </div>
-          <p className="mt-6 text-sm text-ink-soft">Réponse sous 24 h ouvrées · {SITE.phone}</p>
+          <p className="mt-6 text-sm text-ink-soft">Réponse sous 24 h ouvrées · {SITE.phone}</p>
         </div>
         <div className="reveal hidden lg:col-span-5 lg:block" style={{ animationDelay: '120ms' }}>
           <PhotoSlot label="Mise en situation, formation SST" className="aspect-[4/5]" />
@@ -150,7 +150,7 @@ export function Indicators({
 /* ---------- Why SOS SECOURS (facts from the current site) ---------- */
 export function WhyUs() {
   const pillars = [
-    { title: 'Disponibilité', text: 'Une réponse à votre demande en moins de 24 h. Agilité et souplesse dans l’organisation des sessions.' },
+    { title: 'Disponibilité', text: 'Une réponse à votre demande en moins de 24 h. Agilité et souplesse dans l’organisation des sessions.' },
     { title: 'Adaptabilité', text: 'La durée et le contenu de chaque formation s’ajustent à votre contexte, à vos locaux et à votre public.' },
     { title: 'Professionnalisme', text: 'Tous nos intervenants sont issus du monde de l’urgence, formés à la pédagogie et à jour de leurs compétences.' },
   ]
@@ -232,7 +232,7 @@ export function ClosingCta({ dark }: Dark) {
         <div className={`flex flex-col gap-8 md:flex-row md:items-center md:justify-between ${dark ? '' : 'border border-ink p-8 sm:p-12'}`}>
           <div className="max-w-2xl">
             <h2 className="text-title">Parlons de vos équipes.</h2>
-            <p className={`mt-4 ${dark ? 'text-ivory/80' : 'text-ink-soft'}`}>Formation catalogue ou dispositif sur mesure : décrivez votre besoin, nous revenons vers vous sous 24 h ouvrées.</p>
+            <p className={`mt-4 ${dark ? 'text-ivory/80' : 'text-ink-soft'}`}>Formation catalogue ou dispositif sur mesure : décrivez votre besoin, nous revenons vers vous sous 24 h ouvrées.</p>
           </div>
           <ButtonLink href="/devis" variant={dark ? 'light' : 'primary'} arrow className="shrink-0">
             Demander un devis

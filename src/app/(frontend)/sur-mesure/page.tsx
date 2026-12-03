@@ -71,7 +71,7 @@ export default function CustomPage() {
       <Section id="besoin">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="Votre besoin" title="Décrivez-nous votre projet" intro="Nous vous recontactons sous 24 h ouvrées pour un premier échange." />
+            <SectionHeading eyebrow="Votre besoin" title="Décrivez-nous votre projet" intro="Nous vous recontactons sous 24 h ouvrées pour un premier échange." />
           </div>
           <div className="lg:col-span-8">
             <QuoteForm type="sur-mesure" />

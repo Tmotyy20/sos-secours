@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: Props) {
             <h2 className="text-2xl">Description</h2>
             <p className="mt-3 leading-relaxed text-ink-soft"><MarkedText text={product.description} /></p>
           </div>
-          <p className="mt-8 text-xs text-ink-mute">Pas de paiement en ligne : votre panier devient une demande de devis, traitée sous 24 h ouvrées. Stocks non affichés.</p>
+          <p className="mt-8 text-xs text-ink-mute">Pas de paiement en ligne : votre panier devient une demande de devis, traitée sous 24 h ouvrées. Stocks non affichés.</p>
         </div>
       </div>
     </Container>
