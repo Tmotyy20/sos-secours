@@ -16,6 +16,7 @@ export const PAGES = [
   ['accueil', '/'],
   ['accueil-direction-a', '/directions/a'],
   ['accueil-direction-b', '/directions/b'],
+  ['accueil-direction-c', '/directions/c'],
   ['catalogue', '/formations'],
   ['fiche-formation', '/formations/sst-sauveteur-secouriste-du-travail'],
   ['inscription', '/formations/sst-sauveteur-secouriste-du-travail/inscription'],

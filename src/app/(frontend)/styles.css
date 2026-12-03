@@ -147,3 +147,66 @@
   font-variation-settings: 'SOFT' 50, 'WONK' 0;
   font-optical-sizing: auto;
 }
+
+/*
+ * Home page design test (design.md, composition inspired by casamomo.at).
+ * Palette and fonts scoped to the page; shared tokens are remapped so reused components (contact form) blend in.
+ */
+.home-warm {
+  --w-linen: #f7f5f0;
+  --w-sand: #efece4;
+  --w-dark: #1c1b19;
+  --w-ink2: #5e5a52;
+  --w-accent: #b83a2d;
+  --w-sage: #3b5a4a;
+  --w-line: #dcd7cc;
+
+  --color-ivory: #f7f5f0;
+  --color-ivory-deep: #efece4;
+  --color-paper: #fbfaf6;
+  --color-line: #d3cdc0;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #5e5a52;
+  --color-ink-mute: #5e5a52;
+  --color-accent: #b83a2d;
+  --color-accent-strong: #9a2f24;
+
+  --font-serif: 'Fraunces Variable', Fraunces, Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  font-family: var(--font-sans);
+  background: var(--w-dark);
+  color: var(--w-dark);
+}
+
+.home-warm h1,
+.home-warm h2,
+.home-warm h3 {
+  text-wrap: balance;
+}
+
+/* The contact form keeps its square fields elsewhere; here they follow the soft, rounded language. */
+.home-warm .field {
+  border-radius: 6px;
+  background: var(--w-linen);
+}
+
+.home-warm button[type='submit'] {
+  border-radius: 9999px;
+  background: var(--w-accent);
+}
+
+@keyframes warm-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+}
+
+.warm-float {
+  animation: warm-float 7s ease-in-out infinite;
+}

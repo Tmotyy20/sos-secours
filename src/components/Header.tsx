@@ -36,6 +36,9 @@ export function Header() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
+  // The home page (design test from design.md) has its own header.
+  if (pathname === '/') return null
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ivory/92 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-4 min-[360px]:px-5 sm:gap-6 sm:px-8 lg:px-12">

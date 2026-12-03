@@ -1,37 +1,41 @@
 import '@fontsource-variable/fraunces/full.css'
 import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/plus-jakarta-sans'
 
 import {
-  CourseIndex,
-  EditorialHero,
-  Principles,
-  Proof,
-  SectorPair,
-  TeamVoice,
-  WhereAndContact,
-} from '@/components/home/Editorial'
+  Courses,
+  Manifesto,
+  Pillars,
+  Reviews,
+  Statement,
+  Voice,
+  WarmFooter,
+  WarmHeader,
+  WarmHero,
+  WhereContact,
+} from '@/components/home/warm/Sections'
 import { getHomeData } from '@/lib/home'
-import { getCourses, getUpcomingSessions } from '@/lib/queries'
+import { getUpcomingSessions } from '@/lib/queries'
 
 /**
- * Home page, direction C « Éditoriale » (design.md): warm, human, practical.
- * Former directions are kept for the presentation: A at /directions/a, B at /directions/b.
+ * Home page, design test following design.md (« Calme, Clarté & Transmission Humaine »),
+ * composition inspired by casamomo.at. Brings its own header and footer.
+ * Earlier directions are kept for comparison: A, B and C under /directions.
  */
 export default async function HomePage() {
-  const [{ sectors, references, ratings, outcomes }, courses, sessions] = await Promise.all([
-    getHomeData(),
-    getCourses(),
-    getUpcomingSessions(),
-  ])
+  const [{ ratings, outcomes }, sessions] = await Promise.all([getHomeData(), getUpcomingSessions()])
   return (
-    <div className="direction-c">
-      <EditorialHero sessions={sessions.filter((s) => s.seatsLeft > 0).slice(0, 4)} />
-      <CourseIndex courses={courses.slice(0, 6)} stats={ratings.byCourse} total={courses.length} />
-      <SectorPair sectors={sectors} />
-      <TeamVoice />
-      <Principles />
-      <Proof global={ratings.global} outcomes={outcomes} references={references} />
-      <WhereAndContact />
+    <div className="home-warm">
+      <WarmHeader />
+      <WarmHero />
+      <Manifesto />
+      <Courses sessions={sessions.filter((s) => s.seatsLeft > 0).slice(0, 5)} />
+      <Statement />
+      <Voice />
+      <Pillars />
+      <Reviews global={ratings.global} outcomes={outcomes} />
+      <WhereContact />
+      <WarmFooter />
     </div>
   )
 }

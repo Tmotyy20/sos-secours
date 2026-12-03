@@ -8,6 +8,7 @@ import { CartProvider } from '@/components/cart/CartProvider'
 import { DemoBanner } from '@/components/DemoBanner'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { HideOnHome } from '@/components/HideOnHome'
 import './styles.css'
 
 // Content comes from the database at request time (nothing is prerendered at build time).
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="content" className="flex-1">
             {children}
           </main>
-          <Footer />
+          <HideOnHome>
+            <Footer />
+          </HideOnHome>
         </CartProvider>
       </body>
     </html>

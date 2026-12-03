@@ -22,8 +22,8 @@ test.describe('Demo scenario', () => {
 
     // 1. Home → featured course
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Les gestes qui sauvent')
-    await page.getByRole('link', { name: 'Sauveteur Secouriste du Travail (SST)' }).first().click()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Apprendre les gestes qui sauvent')
+    await page.getByRole('link', { name: /Sauveteur Secouriste du Travail/ }).first().click()
     await expect(page).toHaveURL(/\/formations\/sst-sauveteur-secouriste-du-travail$/)
     await expect(page.getByTestId('qualiopi-fields')).toContainText('Accessibilité handicap')
     const before = Number(await page.getByTestId('rating-responses').textContent())
