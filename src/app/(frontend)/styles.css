@@ -47,6 +47,14 @@
     letter-spacing: -0.01em;
   }
 
+  /* Cormorant defaults to old-style figures: "B0" would read "Bo". Lining figures everywhere. */
+  .font-serif,
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums;
+  }
+
   ::selection {
     @apply bg-accent text-ivory;
   }
