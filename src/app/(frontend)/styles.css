@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+
+/*
+ * Provisional design tokens (CLAUDE.md §5). Fonts are chosen and self-hosted in lot 2.
+ */
+@theme {
+  --color-ivory: #f7f4ee;
+  --color-ivory-deep: #ede8de;
+  --color-ink: #23262b;
+  --color-ink-soft: #5a5e66;
+  --color-accent: #8e1b1f;
+  --color-accent-strong: #6f1418;
+
+  --font-serif: ui-serif, Georgia, 'Times New Roman', serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ivory text-ink font-sans;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

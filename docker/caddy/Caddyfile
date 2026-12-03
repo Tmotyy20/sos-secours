@@ -1,0 +1,27 @@
+# SITE_ADDRESS=":80" locally (plain HTTP); set it to the POC domain on the VPS
+# and Caddy obtains the HTTPS certificate automatically.
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+
+	# The whole POC (site, back-office, test inbox) sits behind one password.
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+
+	# Test inbox (Mailpit web UI)
+	handle /mail* {
+		reverse_proxy mailpit:8025
+	}
+
+	handle {
+		reverse_proxy app:3000
+	}
+}

@@ -1,0 +1,16 @@
+.git
+.claude
+.next
+node_modules
+media
+docs
+tests
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.md
+Dockerfile
+compose.yaml
+docker
