@@ -196,7 +196,9 @@ let evaluations = 0
 for (const [index, [slug, date, attendees]] of PAST.entries()) {
   const c = COURSES.find((x) => x.slug === slug)!
   const s = await createSession(slug, date, { capacity: Math.max(10, attendees) })
-  const passed = c.certifying ? attendees - (rand() < 0.25 ? 1 : 0) : 0
+  // Realistic variation: an occasional early departure or failed assessment
+  const completers = attendees - (rand() < 0.2 ? 1 : 0)
+  const passed = c.certifying ? completers - (rand() < 0.35 ? 1 : 0) : 0
   const sentAt = new Date(s.endDate)
   sentAt.setHours(sentAt.getHours() + 2)
   await payload.update({
@@ -205,8 +207,8 @@ for (const [index, [slug, date, attendees]] of PAST.entries()) {
     data: {
       status: 'completed',
       attendees,
-      completers: attendees,
-      assessed: c.certifying ? attendees : 0,
+      completers,
+      assessed: c.certifying ? completers : 0,
       passed,
       evaluationsSentAt: sentAt.toISOString(),
     },

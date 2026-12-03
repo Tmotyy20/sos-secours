@@ -1,31 +1,112 @@
 @import 'tailwindcss';
 
 /*
- * Provisional design tokens (CLAUDE.md §5). Fonts are chosen and self-hosted in lot 2.
+ * SOS SECOURS design system (CLAUDE.md §5).
+ * Ivory background, anthracite text, one deep red accent used sparingly.
+ * Serif titles (Cormorant Garamond; Newsreader for direction B), Inter for text. Fonts are self-hosted.
  */
 @theme {
   --color-ivory: #f7f4ee;
-  --color-ivory-deep: #ede8de;
+  --color-ivory-deep: #efe9de;
+  --color-paper: #fbfaf7;
+  --color-line: #ddd6c8;
   --color-ink: #23262b;
-  --color-ink-soft: #5a5e66;
+  --color-ink-soft: #565a62;
+  --color-ink-mute: #7a7d84;
   --color-accent: #8e1b1f;
   --color-accent-strong: #6f1418;
+  --color-success: #2f5d46;
 
-  --font-serif: ui-serif, Georgia, 'Times New Roman', serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 1.6rem + 4.6vw, 5.4rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-title--line-height: 1.08;
+
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-ivory text-ink font-sans;
+    @apply bg-ivory text-ink font-sans text-[15px] leading-relaxed sm:text-base;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-medium text-balance;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    @apply bg-accent text-ivory;
   }
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-medium tracking-[0.22em] uppercase text-ink-soft;
+  }
+
+  .link-underline {
+    @apply underline decoration-line underline-offset-4 transition-colors hover:decoration-ink;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .field {
+    @apply block w-full rounded-none border border-line bg-paper px-3.5 py-3 text-[15px] text-ink transition-colors placeholder:text-ink-mute focus:border-ink focus:outline-none aria-[invalid=true]:border-accent;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm text-accent;
+  }
+
+  /* Discreet fade-in, triggered once on load */
+  .reveal {
+    animation: reveal 0.9s var(--ease-calm) both;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Direction B ("Institution") swaps the title face. */
+.direction-b {
+  --font-serif: 'Newsreader Variable', Newsreader, Georgia, serif;
 }

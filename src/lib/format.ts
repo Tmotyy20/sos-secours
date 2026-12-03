@@ -15,4 +15,4 @@ export const formatPrice = (value: number) =>
 export const formatScore = (value: number) => value.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 export const formatPercent = (ratio: number) =>
-  `${(ratio * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`
+  `${(ratio * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })}\u00a0%`
