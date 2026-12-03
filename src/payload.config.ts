@@ -7,7 +7,16 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { ContactMessages } from './collections/ContactMessages'
+import { Courses } from './collections/Courses'
+import { Evaluations } from './collections/Evaluations'
 import { Media } from './collections/Media'
+import { Products } from './collections/Products'
+import { QuoteRequests } from './collections/QuoteRequests'
+import { References } from './collections/References'
+import { Registrations } from './collections/Registrations'
+import { Sectors } from './collections/Sectors'
+import { Sessions } from './collections/Sessions'
 import { Users } from './collections/Users'
 import { migrations } from './migrations'
 
@@ -27,12 +36,25 @@ export default buildConfig({
     meta: {
       titleSuffix: ' · SOS SECOURS',
     },
+    dateFormat: 'dd/MM/yyyy HH:mm',
   },
   i18n: {
     supportedLanguages: { fr },
     fallbackLanguage: 'fr',
   },
-  collections: [Users, Media],
+  collections: [
+    Courses,
+    Sessions,
+    Sectors,
+    Registrations,
+    QuoteRequests,
+    ContactMessages,
+    Evaluations,
+    Products,
+    References,
+    Media,
+    Users,
+  ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET,
   serverURL: process.env.SERVER_URL || '',

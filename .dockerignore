@@ -12,5 +12,5 @@ playwright-report
 !.env.example
 *.md
 Dockerfile
-compose.yaml
+docker-compose.yml
 docker

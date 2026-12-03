@@ -67,8 +67,17 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    courses: Course;
+    sessions: Session;
+    sectors: Sector;
+    registrations: Registration;
+    'quote-requests': QuoteRequest;
+    'contact-messages': ContactMessage;
+    evaluations: Evaluation;
+    products: Product;
+    references: Reference;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,8 +85,17 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    courses: CoursesSelect<false> | CoursesSelect<true>;
+    sessions: SessionsSelect<false> | SessionsSelect<true>;
+    sectors: SectorsSelect<false> | SectorsSelect<true>;
+    registrations: RegistrationsSelect<false> | RegistrationsSelect<true>;
+    'quote-requests': QuoteRequestsSelect<false> | QuoteRequestsSelect<true>;
+    'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
+    evaluations: EvaluationsSelect<false> | EvaluationsSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    references: ReferencesSelect<false> | ReferencesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -119,29 +137,70 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "courses".
  */
-export interface User {
+export interface Course {
   id: number;
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+  title: string;
+  shortTitle?: string | null;
+  slug: string;
+  order?: number | null;
+  featured?: boolean | null;
+  theme: 'secourisme' | 'incendie' | 'electrique' | 'innovation';
+  sectors: (number | Sector)[];
+  modalities: ('inter' | 'intra')[];
+  summary: string;
+  audience: string;
+  program?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        item: string;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  image?: (number | null) | Media;
+  prerequisites: string;
+  objectives: {
+    item: string;
+    id?: string | null;
+  }[];
+  recognition: string;
+  duration: string;
+  durationHours: number;
+  teachingModes: string;
+  methods: string;
+  funding: string;
+  accessDelay: string;
+  pricing: string;
+  /**
+   * Laisser vide pour afficher « Sur devis ».
+   */
+  priceFrom?: number | null;
+  contacts: string;
+  assessment: string;
+  accessibility: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sectors".
+ */
+export interface Sector {
+  id: number;
+  name: string;
+  slug: string;
+  order?: number | null;
+  tagline: string;
+  intro: string;
+  challenges?:
+    | {
+        title: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -161,6 +220,192 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sessions".
+ */
+export interface Session {
+  id: number;
+  label?: string | null;
+  course: number | Course;
+  startDate: string;
+  endDate: string;
+  location: string;
+  capacity: number;
+  status: 'open' | 'closed' | 'completed';
+  attendees?: number | null;
+  completers?: number | null;
+  assessed?: number | null;
+  passed?: number | null;
+  evaluationsSentAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "registrations".
+ */
+export interface Registration {
+  id: number;
+  session: number | Session;
+  course: number | Course;
+  status: 'new' | 'confirmed' | 'cancelled';
+  company: string;
+  sector?: ('luxe' | 'btp' | 'autre') | null;
+  contactName: string;
+  contactEmail: string;
+  contactPhone?: string | null;
+  participants: {
+    name: string;
+    email: string;
+    id?: string | null;
+  }[];
+  adaptationNeeds?: string | null;
+  cgvAcceptedAt: string;
+  isDemo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-requests".
+ */
+export interface QuoteRequest {
+  id: number;
+  type: 'formation' | 'sur-mesure' | 'boutique';
+  status: 'new' | 'in-progress' | 'sent' | 'won' | 'lost';
+  company: string;
+  sector?: ('luxe' | 'btp' | 'autre') | null;
+  contactName: string;
+  email: string;
+  phone?: string | null;
+  course?: (number | null) | Course;
+  participants?: number | null;
+  packComponents?:
+    | (
+        | 'referentiels'
+        | 'postes-de-secours'
+        | 'journee-securite'
+        | 'creation-pedagogique'
+        | 'accompagnement'
+        | 'hydrants'
+      )[]
+    | null;
+  items?:
+    | {
+        product: number | Product;
+        quantity: number;
+        id?: string | null;
+      }[]
+    | null;
+  message?: string | null;
+  isDemo?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number;
+  name: string;
+  slug: string;
+  order?: number | null;
+  category: 'secours' | 'defibrillation' | 'incendie' | 'pedagogie';
+  reference?: string | null;
+  summary: string;
+  description: string;
+  /**
+   * Uniquement si le prix est confirmé par SOS SECOURS. Sinon « Sur devis ».
+   */
+  priceHT?: number | null;
+  minQuantity?: number | null;
+  image?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages".
+ */
+export interface ContactMessage {
+  id: number;
+  name: string;
+  company?: string | null;
+  email: string;
+  phone?: string | null;
+  subject: string;
+  message: string;
+  handled?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "evaluations".
+ */
+export interface Evaluation {
+  id: number;
+  token: string;
+  course: number | Course;
+  session: number | Session;
+  participantName: string;
+  participantEmail: string;
+  status: 'pending' | 'completed';
+  sentAt: string;
+  trainer?: number | null;
+  content?: number | null;
+  means?: number | null;
+  comment?: string | null;
+  completedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "references".
+ */
+export interface Reference {
+  id: number;
+  name: string;
+  order?: number | null;
+  /**
+   * Utilisé pour la sélection affichée sur les pages secteurs.
+   */
+  sectors?: (number | Sector)[] | null;
+  logo?: (number | null) | Media;
+  displayApproved?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -187,12 +432,48 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'courses';
+        value: number | Course;
+      } | null)
+    | ({
+        relationTo: 'sessions';
+        value: number | Session;
+      } | null)
+    | ({
+        relationTo: 'sectors';
+        value: number | Sector;
+      } | null)
+    | ({
+        relationTo: 'registrations';
+        value: number | Registration;
+      } | null)
+    | ({
+        relationTo: 'quote-requests';
+        value: number | QuoteRequest;
+      } | null)
+    | ({
+        relationTo: 'contact-messages';
+        value: number | ContactMessage;
+      } | null)
+    | ({
+        relationTo: 'evaluations';
+        value: number | Evaluation;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
+        relationTo: 'references';
+        value: number | Reference;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -238,26 +519,206 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "courses_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface CoursesSelect<T extends boolean = true> {
+  title?: T;
+  shortTitle?: T;
+  slug?: T;
+  order?: T;
+  featured?: T;
+  theme?: T;
+  sectors?: T;
+  modalities?: T;
+  summary?: T;
+  audience?: T;
+  program?:
     | T
     | {
+        item?: T;
         id?: T;
-        createdAt?: T;
-        expiresAt?: T;
       };
+  image?: T;
+  prerequisites?: T;
+  objectives?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  recognition?: T;
+  duration?: T;
+  durationHours?: T;
+  teachingModes?: T;
+  methods?: T;
+  funding?: T;
+  accessDelay?: T;
+  pricing?: T;
+  priceFrom?: T;
+  contacts?: T;
+  assessment?: T;
+  accessibility?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sessions_select".
+ */
+export interface SessionsSelect<T extends boolean = true> {
+  label?: T;
+  course?: T;
+  startDate?: T;
+  endDate?: T;
+  location?: T;
+  capacity?: T;
+  status?: T;
+  attendees?: T;
+  completers?: T;
+  assessed?: T;
+  passed?: T;
+  evaluationsSentAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sectors_select".
+ */
+export interface SectorsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  order?: T;
+  tagline?: T;
+  intro?: T;
+  challenges?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "registrations_select".
+ */
+export interface RegistrationsSelect<T extends boolean = true> {
+  session?: T;
+  course?: T;
+  status?: T;
+  company?: T;
+  sector?: T;
+  contactName?: T;
+  contactEmail?: T;
+  contactPhone?: T;
+  participants?:
+    | T
+    | {
+        name?: T;
+        email?: T;
+        id?: T;
+      };
+  adaptationNeeds?: T;
+  cgvAcceptedAt?: T;
+  isDemo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quote-requests_select".
+ */
+export interface QuoteRequestsSelect<T extends boolean = true> {
+  type?: T;
+  status?: T;
+  company?: T;
+  sector?: T;
+  contactName?: T;
+  email?: T;
+  phone?: T;
+  course?: T;
+  participants?: T;
+  packComponents?: T;
+  items?:
+    | T
+    | {
+        product?: T;
+        quantity?: T;
+        id?: T;
+      };
+  message?: T;
+  isDemo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages_select".
+ */
+export interface ContactMessagesSelect<T extends boolean = true> {
+  name?: T;
+  company?: T;
+  email?: T;
+  phone?: T;
+  subject?: T;
+  message?: T;
+  handled?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "evaluations_select".
+ */
+export interface EvaluationsSelect<T extends boolean = true> {
+  token?: T;
+  course?: T;
+  session?: T;
+  participantName?: T;
+  participantEmail?: T;
+  status?: T;
+  sentAt?: T;
+  trainer?: T;
+  content?: T;
+  means?: T;
+  comment?: T;
+  completedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  order?: T;
+  category?: T;
+  reference?: T;
+  summary?: T;
+  description?: T;
+  priceHT?: T;
+  minQuantity?: T;
+  image?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "references_select".
+ */
+export interface ReferencesSelect<T extends boolean = true> {
+  name?: T;
+  order?: T;
+  sectors?: T;
+  logo?: T;
+  displayApproved?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -276,6 +737,30 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
