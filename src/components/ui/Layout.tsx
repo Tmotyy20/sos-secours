@@ -47,17 +47,10 @@ export function SectionHeading({
 
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; children?: ReactNode }) {
   return (
-    <div data-fx="leave" className="on-dark relative flex min-h-[58svh] flex-col justify-end overflow-hidden">
-      {/* Warm light, as on the home page: stands in for the photo to come */}
-      <div
-        aria-hidden
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(55% 70% at 75% 25%, rgba(232,96,26,0.14), transparent 62%), radial-gradient(40% 55% at 10% 95%, rgba(232,96,26,0.12), transparent 70%), linear-gradient(180deg, #3a3f47 0%, #2e3238 80%)',
-        }}
-      />
-      <Arch className="absolute top-[12%] right-[-6%] h-[95%] text-(--w-linen)/10 max-sm:hidden" />
+    <div data-fx="leave" className="page-hero relative flex min-h-[58svh] flex-col justify-end overflow-hidden">
+      {/* As on the client's sales page: white, soft orange glow, faint grid (anthracite in dark mode) */}
+      <div aria-hidden className="hero-glow absolute inset-0" />
+      <Arch className="absolute top-[12%] right-[-6%] h-[95%] text-ink/[0.07] max-sm:hidden" />
       <Container className="relative pt-32 pb-14 sm:pt-40 sm:pb-20">
         <div className="fx-leave">
           <div className="reveal">

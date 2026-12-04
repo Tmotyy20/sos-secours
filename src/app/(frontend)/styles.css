@@ -88,6 +88,44 @@
   }
 }
 
+/* Header pills: white in light mode, as on the client's sales page; anthracite in dark mode */
+.nav-pill {
+  background: rgb(255 255 255 / 0.9);
+  color: #1f2328;
+  box-shadow:
+    0 0 0 1px rgb(30 34 40 / 0.08),
+    0 6px 20px -8px rgb(30 34 40 / 0.2);
+}
+html[data-theme='dark'] .nav-pill {
+  background: rgb(46 50 56 / 0.82);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+/* Page tops: the sales page hero (white, orange glow, faint 60px grid); anthracite in dark mode */
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgb(232 96 26 / 0.13), transparent 70%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgb(232 96 26 / 0.06), transparent 60%),
+    linear-gradient(rgb(30 34 40 / 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgb(30 34 40 / 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+    #ffffff;
+}
+html[data-theme='dark'] .hero-glow {
+  background:
+    radial-gradient(55% 70% at 75% 25%, rgb(232 96 26 / 0.16), transparent 62%),
+    radial-gradient(40% 55% at 10% 95%, rgb(232 96 26 / 0.12), transparent 70%),
+    linear-gradient(180deg, #3a3f47 0%, #2e3238 80%);
+}
+.page-hero {
+  border-bottom: 1px solid var(--color-line);
+}
+/* Home opening: light in light mode (dark and light inverted inside), unchanged in dark mode */
+html:not([data-theme='dark']) .hero-home {
+  --w-dark: #ffffff;
+  --w-linen: #1f2328;
+}
+
 /* Photo placeholders: light by default, dark in dark mode */
 :root {
   --photo-light: radial-gradient(60% 70% at 70% 22%, rgba(255, 255, 255, 0.9), transparent 65%),

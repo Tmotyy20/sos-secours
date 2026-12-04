@@ -57,10 +57,7 @@ export default async function CoursePage({ params }: Props) {
   return (
     <article>
       {/* ---------- Header ---------- */}
-      <div
-        className="on-dark relative overflow-hidden"
-        style={{ backgroundImage: 'radial-gradient(55% 70% at 80% 20%, rgba(232,96,26,0.12), transparent 62%), radial-gradient(40% 55% at 5% 100%, rgba(232,96,26,0.11), transparent 70%), linear-gradient(180deg, #3a3f47 0%, #2e3238 80%)' }}
-      >
+      <div className="page-hero hero-glow relative overflow-hidden">
         <Container className="pt-28 pb-16 sm:pt-32 sm:pb-24">
           <nav aria-label="Fil d’Ariane" className="text-xs text-ink-soft">
             <ol className="flex flex-wrap gap-2">

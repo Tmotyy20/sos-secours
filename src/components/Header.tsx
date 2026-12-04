@@ -15,7 +15,8 @@ import { BagIcon } from './ui/Icons'
  * quote cart and a permanent « Demander un devis » button. Below `lg`, a full-screen menu.
  */
 
-const pill = 'rounded-full bg-(--w-dark)/75 text-(--w-linen) backdrop-blur-md'
+/** White pills in light mode (as on the client's sales page), anthracite in dark mode: see `.nav-pill`. */
+const pill = 'nav-pill rounded-full backdrop-blur-md'
 
 function CartLink() {
   const { count, lines, ready } = useCart()
@@ -23,12 +24,12 @@ function CartLink() {
   return (
     <Link
       href="/boutique/panier"
-      className={`relative flex size-9 items-center justify-center transition-colors hover:bg-(--w-dark) ${pill}`}
+      className={`relative flex size-9 items-center justify-center transition-colors hover:text-accent ${pill}`}
       aria-label={`Panier de devis${ready && n ? `, ${n} produit${n > 1 ? 's' : ''}` : ''}`}
     >
       <BagIcon className="size-4" />
       {ready && count > 0 && (
-        <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--w-accent) px-1 font-mono text-[10px] text-(--w-linen)">{n}</span>
+        <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--w-accent) px-1 font-mono text-[10px] text-white">{n}</span>
       )}
     </Link>
   )
@@ -60,7 +61,7 @@ export function Header() {
                   <Link
                     href={n.href}
                     aria-current={isActive(n.href) ? 'page' : undefined}
-                    className="block rounded-full px-3.5 py-1.5 whitespace-nowrap transition-colors hover:bg-(--w-linen)/15 aria-[current=page]:bg-(--w-linen) aria-[current=page]:text-(--w-dark)"
+                    className="block rounded-full px-3.5 py-1.5 whitespace-nowrap transition-colors hover:bg-ink/[0.07] aria-[current=page]:bg-ink aria-[current=page]:text-ivory"
                   >
                     {n.label}
                   </Link>
@@ -69,8 +70,8 @@ export function Header() {
             </ul>
           </nav>
           <CartLink />
-          <ThemeToggle className={`flex size-9 items-center justify-center transition-colors hover:bg-(--w-dark) ${pill}`} />
-          <Link href="/devis" aria-label="Demander un devis" className="rounded-full bg-(--w-linen) px-4 py-2 text-[13px] font-medium whitespace-nowrap text-(--w-dark) shadow-sm transition-colors hover:bg-white">
+          <ThemeToggle className={`flex size-9 items-center justify-center transition-colors hover:text-accent ${pill}`} />
+          <Link href="/devis" aria-label="Demander un devis" className="rounded-full bg-(--w-accent) px-4 py-2 text-[13px] font-medium whitespace-nowrap text-white shadow-sm transition-colors hover:bg-[#b84a10]">
             <span className="sm:hidden">Devis</span>
             <span className="max-sm:hidden">Demander un devis</span> <span aria-hidden>↗</span>
           </Link>
@@ -92,19 +93,19 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="pointer-events-auto fixed inset-0 -z-10 overflow-y-auto bg-(--w-dark) text-(--w-linen) lg:hidden">
+        <div id="mobile-menu" className="pointer-events-auto fixed inset-0 -z-10 overflow-y-auto bg-ivory text-ink lg:hidden">
           <nav aria-label="Navigation mobile" className="px-5 pt-32 pb-10 sm:px-8">
             <ul>
               {NAV.map((item, i) => (
-                <li key={item.href} className="reveal border-b border-(--w-linen)/12" style={{ animationDelay: `${i * 50}ms` }}>
-                  <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="flex items-baseline gap-4 py-4 text-[2rem] leading-none tracking-[-0.04em] aria-[current=page]:text-[#ff8a4c]">
-                    <span className="font-mono text-xs text-(--w-linen)/45">0{i + 1}</span>
+                <li key={item.href} className="reveal border-b border-line" style={{ animationDelay: `${i * 50}ms` }}>
+                  <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="flex items-baseline gap-4 py-4 text-[2rem] leading-none tracking-[-0.04em] aria-[current=page]:text-accent">
+                    <span className="font-mono text-xs text-ink-mute">0{i + 1}</span>
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/devis" className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-(--w-accent) px-5 py-3.5 text-sm font-medium">
+            <Link href="/devis" className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-(--w-accent) px-5 py-3.5 text-sm font-medium text-white">
               Demander un devis <span aria-hidden>↗</span>
             </Link>
           </nav>

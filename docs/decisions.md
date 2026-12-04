@@ -74,3 +74,10 @@ Choix pris en autonomie (CLAUDE.md §10) : à chaque fois l'option la plus simpl
 - Bouton soleil / lune dans l'en-tête ; choix mémorisé dans le navigateur (localStorage) et appliqué avant l'affichage par un petit script dans <head>, sans flash.
 - Les blocs volontairement sombres (hauts de page, « Six expertises ») restent sombres dans les deux modes (`.on-dark`) ; les sections claires de l'accueil s'inversent (`.surface-light`).
 - Hors périmètre : directions A, B, C (comparaison client) et tableau de bord, qui restent en clair.
+
+## 2026-12-04 — En-tête et hauts de page clairs (mode clair)
+
+- Pastilles de l'en-tête blanches (fond blanc à 90 %, filet et ombre légère), menu mobile blanc, bandeau « Données de démonstration » gris clair.
+- « Demander un devis » passe en orange, comme le bouton principal de la page de vente.
+- Hauts de page (accueil compris) repris du héros de la page de vente : fond blanc, lueur orange douce, grille de 60 px très légère, filet en bas.
+- Mode sombre inchangé : pastilles et hauts de page anthracite.

@@ -22,16 +22,10 @@ import { Chip, Container, Letters, pillButton } from '@/components/warm/ui'
 /* ------------------------------------------------------------------ 1. Hero */
 export function WarmHero() {
   return (
-    <section data-fx="hero" className="sticky top-0 z-0 flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-(--w-dark) text-(--w-linen)">
-      {/* Warm light, as if through a window: stands in for the photo or film to come */}
+    <section data-fx="hero" className="hero-home sticky top-0 z-0 flex h-[100svh] min-h-[600px] flex-col overflow-hidden bg-(--w-dark) text-(--w-linen)">
+      {/* Light as on the client's sales page (anthracite in dark mode): stands in for the photo or film to come */}
       <div aria-hidden className="fx-hero-bg absolute inset-0">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(60% 70% at 68% 32%, rgba(232,96,26,0.19), transparent 62%), radial-gradient(40% 50% at 20% 85%, rgba(232,96,26,0.13), transparent 70%), linear-gradient(180deg, #3a3f47 0%, #2e3238 75%)',
-          }}
-        />
+        <div className="hero-glow absolute inset-0" />
         <Arch className="absolute top-[10%] left-1/2 h-[78%] -translate-x-[10%] text-(--w-linen)/12" />
       </div>
       <p className="absolute right-5 bottom-5 hidden font-mono text-[10px] tracking-[0.14em] text-(--w-linen)/40 uppercase lg:block">Film à venir · petit groupe en pratique, salle lumineuse</p>
