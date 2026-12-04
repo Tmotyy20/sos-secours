@@ -88,6 +88,43 @@
   }
 }
 
+/* Photo placeholders: light by default, dark in dark mode */
+:root {
+  --photo-light: radial-gradient(60% 70% at 70% 22%, rgba(255, 255, 255, 0.9), transparent 65%),
+    radial-gradient(50% 60% at 10% 95%, rgba(232, 96, 26, 0.11), transparent 70%), linear-gradient(160deg, #f2f3f5, #dfe2e6);
+}
+
+/*
+ * Dark mode (toggle in the header, stored in localStorage, set on <html> before paint).
+ * Light mode stays the default and follows the client's sales page; dark mode uses that page's
+ * own dark accents: anthracite surfaces and #FF8A4C orange.
+ */
+html[data-theme='dark'],
+html[data-theme='dark'] .home-warm {
+  color-scheme: dark;
+  --color-ivory: #15171a;
+  --color-ivory-deep: #1f2328;
+  --color-paper: #1b1e22;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-ink: #f2f3f5;
+  --color-ink-soft: #a9adb4;
+  --color-ink-mute: #a9adb4;
+  --color-accent: #ff8a4c;
+  --color-accent-strong: #e8601a;
+  --color-success: #4cc38a;
+  --photo-light: radial-gradient(60% 70% at 70% 22%, rgba(255, 138, 76, 0.18), transparent 65%), linear-gradient(160deg, #2a2e34, #1b1e22);
+}
+/* Light sections of the home page turn dark; what was dark inside them turns light. */
+html[data-theme='dark'] .surface-light {
+  --w-linen: #15171a;
+  --w-dark: #f2f3f5;
+  --w-sand: #1f2328;
+  --w-ink2: #a9adb4;
+}
+html[data-theme='dark'] .fx-hover:hover {
+  box-shadow: 0 22px 40px -28px rgb(0 0 0 / 0.8);
+}
+
 /* Dark blocks: the same components, tokens inverted (linen on charcoal). */
 .on-dark {
   --color-ivory: #2e3238;

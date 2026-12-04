@@ -270,7 +270,7 @@ export function Statement() {
 /* ------------------------------------------------------------------ 5. Human voice */
 export function Voice() {
   return (
-    <section id="equipe" className="fx-layer scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
+    <section id="equipe" className="surface-light fx-layer scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
       <Container>
         <ScrollWords
           as="blockquote"
@@ -332,7 +332,7 @@ const PILLARS = [
 
 export function Pillars() {
   return (
-    <section className="fx-layer bg-(--w-linen) pb-28 text-(--w-dark) sm:pb-40">
+    <section className="surface-light fx-layer bg-(--w-linen) pb-28 text-(--w-dark) sm:pb-40">
       <Container>
         <div className="flex items-end justify-between gap-6 border-t border-(--w-line) pt-10">
           <h2 className="fx-reveal font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Notre pédagogie</h2>
@@ -372,7 +372,7 @@ export function Reviews({ global, outcomes }: { global: RatingStats; outcomes: {
     { v: global.responseRate != null ? formatPercent(global.responseRate) : '—', l: 'Taux de réponse', n: 'Questionnaires de fin de session' },
   ]
   return (
-    <section id="avis" className="fx-layer scroll-mt-20 bg-(--w-sand) py-28 text-(--w-dark) sm:py-40">
+    <section id="avis" className="surface-light fx-layer scroll-mt-20 bg-(--w-sand) py-28 text-(--w-dark) sm:py-40">
       <Container>
         <h2 className="fx-reveal font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Ils en parlent</h2>
         <ul className="mt-14 grid gap-3 lg:grid-cols-3">
@@ -408,7 +408,7 @@ export function Reviews({ global, outcomes }: { global: RatingStats; outcomes: {
 export function WhereContact() {
   const zones = ['Trappes & Yvelines', 'Paris & Île-de-France', 'Partout en France, sur site']
   return (
-    <section id="contact" className="fx-layer scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
+    <section id="contact" className="surface-light fx-layer scroll-mt-20 bg-(--w-linen) py-28 text-(--w-dark) sm:py-40">
       <Container className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <h2 className="fx-reveal font-sans text-[clamp(2.4rem,1.6rem+3.4vw,4.5rem)] leading-[1] font-normal tracking-[-0.04em]">Où nous intervenons</h2>

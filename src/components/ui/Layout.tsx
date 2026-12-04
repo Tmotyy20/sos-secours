@@ -91,7 +91,7 @@ export function PhotoSlot({ label, className = '', tone = 'light' }: { label: st
       role="img"
       aria-label={`Photo à fournir : ${label}`}
       data-fx="view"
-      className={`fx-photo relative flex items-end overflow-hidden rounded-[6px] ${dark ? 'bg-[#3a3f47] text-(--w-linen)/70' : 'bg-[#eceef1] text-(--w-dark)/60'} ${className}`}
+      className={`fx-photo relative flex items-end overflow-hidden rounded-[6px] ${dark ? 'bg-[#3a3f47] text-(--w-linen)/70' : 'bg-ivory-deep text-ink-soft'} ${className}`}
     >
       <div
         aria-hidden
@@ -99,7 +99,7 @@ export function PhotoSlot({ label, className = '', tone = 'light' }: { label: st
         style={{
           backgroundImage: dark
             ? 'radial-gradient(60% 70% at 70% 25%, rgba(232,96,26,0.17), transparent 65%), linear-gradient(180deg, #3a3f47, #2e3238)'
-            : 'radial-gradient(60% 70% at 70% 22%, rgba(255,255,255,.9), transparent 65%), radial-gradient(50% 60% at 10% 95%, rgba(232,96,26,0.11), transparent 70%), linear-gradient(160deg, #f2f3f5, #dfe2e6)',
+            : 'var(--photo-light)',
         }}
       />
       <span className="relative m-4 rounded-full bg-black/10 px-2.5 py-1 font-mono text-[10px] leading-none">Photo à fournir · {label}</span>

@@ -29,7 +29,7 @@ const PACK_TEXT: Record<string, string> = {
 
 const Marked = ({ text }: { text: string }) => {
   const [main, tbc] = text.split(' [À CONFIRMER')
-  return <>{main}{tbc && <span className="text-[#ffb48a]"> [À CONFIRMER{tbc}</span>}</>
+  return <>{main}{tbc && <span className="text-accent"> [À CONFIRMER{tbc}</span>}</>
 }
 
 export default function CustomPage() {
@@ -52,18 +52,18 @@ export default function CustomPage() {
           ))}
         </ol>
       </Section>
-      <Section className="bg-ink text-ivory">
+      <Section className="on-dark">
         <div className="fx-reveal max-w-3xl">
-          <p className="eyebrow mb-5 text-ivory/60!">Pack sur mesure</p>
+          <p className="eyebrow mb-5">Pack sur mesure</p>
           <h2 className="text-title">Six expertises à combiner</h2>
-          <p className="mt-6 text-lg text-ivory/75">Choisissez les éléments utiles à votre organisation : nous les assemblons en un seul dispositif, avec un seul interlocuteur.</p>
+          <p className="mt-6 text-lg text-ink-soft">Choisissez les éléments utiles à votre organisation : nous les assemblons en un seul dispositif, avec un seul interlocuteur.</p>
         </div>
-        <ul className="fx-reveal mt-12 grid gap-px bg-ivory/15 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="fx-reveal mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
           {PACK_COMPONENTS.map((p, i) => (
-            <li key={p.value} className="bg-ink p-7">
-              <span className="text-xs tracking-[0.2em] text-ivory/50">{String(i + 1).padStart(2, '0')}</span>
+            <li key={p.value} className="bg-ivory p-7">
+              <span className="text-xs tracking-[0.2em] text-ink-mute">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="mt-3 text-2xl">{p.label}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-ivory/70"><Marked text={PACK_TEXT[p.value]} /></p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-soft"><Marked text={PACK_TEXT[p.value]} /></p>
             </li>
           ))}
         </ul>

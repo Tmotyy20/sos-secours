@@ -12,6 +12,7 @@ import { DemoBanner } from '@/components/DemoBanner'
 import { Footer } from '@/components/Footer'
 import { ScrollFx } from '@/components/fx/ScrollFx'
 import { Header } from '@/components/Header'
+import { THEME_SCRIPT } from '@/components/ThemeToggle'
 import './styles.css'
 
 // Content comes from the database at request time (nothing is prerendered at build time).
@@ -33,7 +34,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory">
           Aller au contenu

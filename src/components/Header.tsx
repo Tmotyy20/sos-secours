@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { NAV } from '@/lib/site'
 
 import { useCart } from './cart/CartProvider'
+import { ThemeToggle } from './ThemeToggle'
 import { BagIcon } from './ui/Icons'
 
 /*
@@ -68,6 +69,7 @@ export function Header() {
             </ul>
           </nav>
           <CartLink />
+          <ThemeToggle className={`flex size-9 items-center justify-center transition-colors hover:bg-(--w-dark) ${pill}`} />
           <Link href="/devis" aria-label="Demander un devis" className="rounded-full bg-(--w-linen) px-4 py-2 text-[13px] font-medium whitespace-nowrap text-(--w-dark) shadow-sm transition-colors hover:bg-white">
             <span className="sm:hidden">Devis</span>
             <span className="max-sm:hidden">Demander un devis</span> <span aria-hidden>↗</span>
