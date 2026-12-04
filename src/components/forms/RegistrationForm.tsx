@@ -44,16 +44,16 @@ export function RegistrationForm({ sessions, defaultSession, courseSlug }: { ses
       <ErrorSummary state={state} />
 
       <fieldset>
-        <legend className="font-serif text-2xl">1. Session</legend>
+        <legend className="tracking-[-0.03em] text-2xl">1. Session</legend>
         <div className="mt-4 grid gap-3">
           {sessions.map((s) => {
             const full = s.seatsLeft === 0
             return (
-              <label key={s.id} className={`flex cursor-pointer items-center justify-between gap-4 border px-5 py-4 transition-colors ${session === s.id ? 'border-ink bg-paper' : 'border-line'} ${full ? 'cursor-not-allowed opacity-50' : 'hover:border-ink'}`}>
+              <label key={s.id} className={`flex cursor-pointer items-center justify-between gap-4 rounded-[6px] border px-5 py-4 transition-colors ${session === s.id ? 'border-ink bg-ivory-deep' : 'border-line'} ${full ? 'cursor-not-allowed opacity-50' : 'hover:border-ink'}`}>
                 <span className="flex items-center gap-4">
                   <input type="radio" name="session" value={s.id} checked={session === s.id} disabled={full} onChange={() => setSession(s.id)} className="size-4 accent-ink" />
                   <span>
-                    <span className="block font-serif text-xl">{s.label}</span>
+                    <span className="block tracking-[-0.03em] text-xl">{s.label}</span>
                     <span className="block text-sm text-ink-soft">{s.detail}</span>
                   </span>
                 </span>
@@ -68,7 +68,7 @@ export function RegistrationForm({ sessions, defaultSession, courseSlug }: { ses
       </fieldset>
 
       <fieldset>
-        <legend className="font-serif text-2xl">2. Participants</legend>
+        <legend className="tracking-[-0.03em] text-2xl">2. Participants</legend>
         <p className="mt-1 text-sm text-ink-soft">Chaque participant recevra sa convocation et, en fin de session, son lien d’évaluation.</p>
         <ol className="mt-4 space-y-3">
           {rows.map((r, i) => (
@@ -99,7 +99,7 @@ export function RegistrationForm({ sessions, defaultSession, courseSlug }: { ses
             setRows((rs) => [...rs, { key: nextKey, name: '', email: '' }])
             setNextKey((k) => k + 1)
           }}
-          className="mt-4 text-[13px] font-medium tracking-[0.08em] uppercase hover:text-accent disabled:opacity-40"
+          className="mt-4 rounded-full bg-ink/[0.07] px-4 py-2 text-sm font-medium hover:text-accent disabled:opacity-40"
         >
           + Ajouter un participant
         </button>
@@ -107,7 +107,7 @@ export function RegistrationForm({ sessions, defaultSession, courseSlug }: { ses
       </fieldset>
 
       <fieldset>
-        <legend className="font-serif text-2xl">3. Entreprise et contact</legend>
+        <legend className="tracking-[-0.03em] text-2xl">3. Entreprise et contact</legend>
         <div className="mt-4 grid gap-6 sm:grid-cols-2">
           <Field name="company" label="Entreprise" required autoComplete="organization" state={state} />
           <SectorSelect state={state} />
@@ -118,7 +118,7 @@ export function RegistrationForm({ sessions, defaultSession, courseSlug }: { ses
       </fieldset>
 
       <fieldset className="space-y-6">
-        <legend className="font-serif text-2xl">4. Besoins et conditions</legend>
+        <legend className="tracking-[-0.03em] text-2xl">4. Besoins et conditions</legend>
         <Field
           name="adaptationNeeds"
           label="Besoins d’adaptation (situation de handicap, rythme, supports…)"

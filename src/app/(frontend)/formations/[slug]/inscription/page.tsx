@@ -22,7 +22,7 @@ export default async function RegistrationPage({ params, searchParams }: Props) 
   const { session } = await searchParams
 
   return (
-    <Container className="py-10 sm:py-16">
+    <Container className="pt-28 pb-20 sm:pt-32 sm:pb-28">
       <nav aria-label="Fil d’Ariane" className="text-xs text-ink-soft">
         <Link href="/formations" className="hover:text-ink">Formations</Link> / <Link href={`/formations/${course.slug}`} className="hover:text-ink">{course.shortTitle ?? course.title}</Link> / Inscription
       </nav>
@@ -43,7 +43,7 @@ export default async function RegistrationPage({ params, searchParams }: Props) 
                 }))}
               />
             ) : (
-              <div className="border border-line bg-paper p-8">
+              <div className="rounded-[6px] bg-ivory-deep p-8">
                 <p className="text-ink-soft">Aucune session inter-entreprises n’est programmée. Nous organisons cette formation dans vos locaux, aux dates de votre choix.</p>
                 <ButtonLink href={`/devis?formation=${course.slug}`} className="mt-6" arrow>Demander un devis</ButtonLink>
               </div>
@@ -51,7 +51,7 @@ export default async function RegistrationPage({ params, searchParams }: Props) 
           </div>
         </div>
         <aside className="lg:col-span-4">
-          <div className="space-y-5 border border-line bg-paper p-6 text-sm lg:sticky lg:top-24">
+          <div className="space-y-5 rounded-[6px] bg-ivory-deep p-6 text-sm lg:sticky lg:top-24">
             <p className="eyebrow">Récapitulatif</p>
             <dl className="space-y-3">
               <div className="flex justify-between gap-4"><dt className="text-ink-soft">Durée</dt><dd className="text-right">{course.duration}</dd></div>

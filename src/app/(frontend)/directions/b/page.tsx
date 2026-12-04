@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: 'Accueil · direction B (présentatio
 export default async function HomeDirectionB() {
   const { courses, sectors, references, ratings, outcomes } = await getHomeData()
   return (
-    <div className="direction-b">
+    <div className="theme-classic direction-b">
       <HeroB />
       <Indicators global={ratings.global} outcomes={outcomes} dark />
       <FeaturedCourses courses={courses} stats={ratings.byCourse} />

@@ -112,9 +112,9 @@ export function ErrorSummary({ state }: { state: FormState }) {
 
 export function Success({ state, children }: { state: FormState; children?: ReactNode }) {
   return (
-    <div role="status" className="border border-ink bg-paper p-8 sm:p-10" data-testid="form-success">
+    <div role="status" className="rounded-[6px] bg-ivory-deep p-8 sm:p-10" data-testid="form-success">
       <span className="flex size-10 items-center justify-center rounded-full bg-ink text-ivory"><CheckIcon className="size-5" /></span>
-      <p className="mt-6 font-serif text-3xl">Demande bien reçue</p>
+      <p className="mt-6 tracking-[-0.03em] text-3xl">Demande bien reçue</p>
       <p className="mt-3 max-w-xl text-ink-soft">{state.message}</p>
       {children}
     </div>

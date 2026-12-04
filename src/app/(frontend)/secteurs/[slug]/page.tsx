@@ -38,7 +38,7 @@ export default async function SectorPage({ params }: Props) {
           <ol data-fx-stagger className="divide-y divide-line border-y border-line lg:col-span-7">
             {(sector.challenges ?? []).map((c, i) => (
               <li key={c.id} className="grid gap-3 py-8 sm:grid-cols-[60px_1fr]">
-                <span className="font-serif text-2xl text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-mono tracking-[-0.04em] text-2xl text-accent">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="text-2xl">{c.title}</h3>
                   <p className="mt-2 leading-relaxed text-ink-soft">{c.text}</p>

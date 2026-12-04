@@ -50,3 +50,11 @@ Choix pris en autonomie (CLAUDE.md §10) : à chaque fois l'option la plus simpl
 - Les éléments ne sont masqués que s'ils sont enregistrés par le moteur (sous la ligne de flottaison au chargement) : un contenu ajouté ensuite (filtres du catalogue) reste toujours visible.
 - Effets portés par les composants partagés : en-tête de page qui s'éloigne au défilement, titres qui montent derrière un masque, photos dont le cadre s'ouvre pendant un léger dézoom, cartes qui se soulèvent au survol, listes et grilles révélées en cascade.
 - Les pages gardent leur design actuel ; seule l'accueil suit le test design.md.
+
+## 2026-12-04 — Design de l'accueil étendu à tout le site
+
+- Les jetons du thème (`@theme`) suivent maintenant design.md partout : lin, charbon, terracotta, sauge ; Plus Jakarta Sans pour titres et texte, Fraunces pour le logotype et les touches éditoriales, JetBrains Mono pour les données (durées, prix, dates, notes).
+- Classe `.on-dark` : inverse les jetons dans les blocs sombres (haut de page, fiche formation), sans dupliquer les composants.
+- En-tête en pastilles flottantes et pied de page terracotta communs à toutes les pages ; menu complet conservé (règle des 3 clics, bouton « Demander un devis » permanent).
+- Cartes formation : panneau coloré et illustration par thème, repères en étiquettes mono.
+- Les directions A et B gardent leur ancien style via `.theme-classic` (comparaison client), avec l'en-tête et le pied de page communs.

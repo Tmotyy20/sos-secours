@@ -24,7 +24,7 @@ export default async function ShopPage() {
               <ul data-fx-stagger className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-6 lg:grid-cols-4">
                 {list.map((p) => (
                   <li key={p.id}>
-                    <article className="fx-hover group relative flex h-full flex-col border border-line bg-paper hover:border-ink">
+                    <article className="fx-hover group relative flex h-full flex-col rounded-[6px] bg-ivory-deep hover:border-ink">
                       <PhotoSlot label={p.name} className="aspect-square" />
                       <div className="flex flex-1 flex-col p-3.5 sm:p-5">
                         <h3 className="text-xl leading-tight sm:text-2xl"><Link href={`/boutique/${p.slug}`} className="after:absolute after:inset-0">{p.name}</Link></h3>

@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 
+import { Arch } from '../home/warm/Illustrations'
+
 export function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12 ${className}`}>{children}</div>
+  return <div className={`mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>
 }
 
 export function Section({ children, className = '', id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={`py-20 sm:py-28 ${className}`}>
+    <section id={id} className={`py-24 sm:py-36 ${className}`}>
       <Container>{children}</Container>
     </section>
   )
@@ -45,8 +47,18 @@ export function SectionHeading({
 
 export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; children?: ReactNode }) {
   return (
-    <div data-fx="leave" className="overflow-hidden border-b border-line">
-      <Container className="pt-14 pb-14 sm:pt-20 sm:pb-20">
+    <div data-fx="leave" className="on-dark relative flex min-h-[58svh] flex-col justify-end overflow-hidden">
+      {/* Warm light, as on the home page: stands in for the photo to come */}
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(55% 70% at 75% 25%, rgba(232,186,140,0.26), transparent 62%), radial-gradient(40% 55% at 10% 95%, rgba(184,58,45,0.2), transparent 70%), linear-gradient(180deg, #2a2520 0%, #1c1b19 80%)',
+        }}
+      />
+      <Arch className="absolute top-[12%] right-[-6%] h-[95%] text-(--w-linen)/10 max-sm:hidden" />
+      <Container className="relative pt-32 pb-14 sm:pt-40 sm:pb-20">
         <div className="fx-leave">
           <div className="reveal">
             <SectionHeading as="h1" eyebrow={eyebrow} title={title} intro={intro} />
@@ -61,7 +73,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string
 /** Visible marker on any demo figure (CLAUDE.md §0). */
 export function DemoTag({ className = '' }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 border border-line bg-paper px-2 py-0.5 text-[11px] tracking-wide text-ink-soft ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full bg-ink/[0.07] px-2.5 py-1 font-mono text-[11px] leading-none text-ink-soft ${className}`}>
       <span className="size-1.5 rounded-full bg-accent" aria-hidden />
       Données de démonstration
     </span>
@@ -79,16 +91,18 @@ export function PhotoSlot({ label, className = '', tone = 'light' }: { label: st
       role="img"
       aria-label={`Photo à fournir : ${label}`}
       data-fx="view"
-      className={`fx-photo relative flex items-end overflow-hidden ${dark ? 'bg-[#2c3036] text-ivory/70' : 'bg-ivory-deep text-ink-mute'} ${className}`}
+      className={`fx-photo relative flex items-end overflow-hidden rounded-[6px] ${dark ? 'bg-[#2a2520] text-(--w-linen)/70' : 'bg-[#e6dccd] text-(--w-dark)/60'} ${className}`}
     >
       <div
         aria-hidden
         className="fx-photo-inner absolute inset-0"
         style={{
-          backgroundImage: `radial-gradient(70% 60% at 70% 25%, ${dark ? 'rgba(255,255,255,.06)' : 'rgba(255,255,255,.55)'}, transparent 70%), repeating-linear-gradient(135deg, transparent 0 14px, ${dark ? 'rgba(255,255,255,.035)' : 'rgba(35,38,43,.035)'} 14px 15px)`,
+          backgroundImage: dark
+            ? 'radial-gradient(60% 70% at 70% 25%, rgba(232,186,140,.3), transparent 65%), linear-gradient(180deg, #3a2e26, #1c1b19)'
+            : 'radial-gradient(60% 70% at 70% 22%, rgba(255,246,230,.9), transparent 65%), radial-gradient(50% 60% at 10% 95%, rgba(184,58,45,.18), transparent 70%), linear-gradient(160deg, #eadfcd, #d9c9b3)',
         }}
       />
-      <span className="relative m-4 text-[11px] tracking-[0.14em] uppercase">Photo à fournir · {label}</span>
+      <span className="relative m-4 rounded-full bg-black/10 px-2.5 py-1 font-mono text-[10px] leading-none">Photo à fournir · {label}</span>
     </div>
   )
 }

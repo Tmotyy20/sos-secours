@@ -27,7 +27,7 @@ export default async function ProductPage({ params }: Props) {
   const product = await getProduct((await params).slug)
   if (!product) notFound()
   return (
-    <Container className="py-10 sm:py-16">
+    <Container className="pt-28 pb-20 sm:pt-32 sm:pb-28">
       <nav aria-label="Fil d’Ariane" className="text-xs text-ink-soft">
         <Link href="/boutique" className="hover:text-ink">Boutique</Link> / {labelOf([...PRODUCT_CATEGORIES], product.category)}
       </nav>

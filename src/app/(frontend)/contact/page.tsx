@@ -20,7 +20,7 @@ export default function ContactPage() {
           <address data-fx-stagger className="space-y-6 not-italic">
             <div className="border-t border-ink pt-5">
               <p className="eyebrow">Adresse</p>
-              <p className="mt-2 font-serif text-2xl leading-snug">{SITE.address.street}<br />{SITE.address.postcode} {SITE.address.city}</p>
+              <p className="mt-2 tracking-[-0.03em] text-2xl leading-snug">{SITE.address.street}<br />{SITE.address.postcode} {SITE.address.city}</p>
             </div>
             <div className="grid gap-6 border-t border-line pt-5 sm:grid-cols-2">
               <div><p className="eyebrow">Téléphone</p><p className="mt-2"><a href={`tel:${SITE.phoneHref}`} className="link-underline">{SITE.phone}</a></p></div>

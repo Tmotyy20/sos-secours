@@ -7,18 +7,27 @@ import { useEffect, useState } from 'react'
 import { NAV } from '@/lib/site'
 
 import { useCart } from './cart/CartProvider'
-import { Logo } from './Logo'
-import { buttonClass } from './ui/Button'
-import { BagIcon, CloseIcon, MenuIcon } from './ui/Icons'
+import { BagIcon } from './ui/Icons'
+
+/*
+ * Site header (design.md): floating pills over the page, no bar. Logo, concise navigation,
+ * quote cart and a permanent « Demander un devis » button. Below `lg`, a full-screen menu.
+ */
+
+const pill = 'rounded-full bg-(--w-dark)/75 text-(--w-linen) backdrop-blur-md'
 
 function CartLink() {
   const { count, lines, ready } = useCart()
   const n = lines.length
   return (
-    <Link href="/boutique/panier" className="relative flex size-10 items-center justify-center text-ink hover:text-accent" aria-label={`Panier de devis${ready && n ? `, ${n} produit${n > 1 ? 's' : ''}` : ''}`}>
-      <BagIcon />
+    <Link
+      href="/boutique/panier"
+      className={`relative flex size-9 items-center justify-center transition-colors hover:bg-(--w-dark) ${pill}`}
+      aria-label={`Panier de devis${ready && n ? `, ${n} produit${n > 1 ? 's' : ''}` : ''}`}
+    >
+      <BagIcon className="size-4" />
       {ready && count > 0 && (
-        <span className="absolute top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-semibold text-ivory">{n}</span>
+        <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-(--w-accent) px-1 font-mono text-[10px] text-(--w-linen)">{n}</span>
       )}
     </Link>
   )
@@ -36,61 +45,65 @@ export function Header() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
-  // The home page (design test from design.md) has its own header.
-  if (pathname === '/') return null
-
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-ivory/92 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-3 px-4 min-[360px]:px-5 sm:gap-6 sm:px-8 lg:px-12">
-        <Logo />
-        <nav aria-label="Navigation principale" className="hidden xl:block">
-          <ul className="flex items-center gap-8">
-            {NAV.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isActive(item.href) ? 'page' : undefined}
-                  className="relative py-2 text-[13px] whitespace-nowrap tracking-[0.04em] text-ink-soft transition-colors hover:text-ink aria-[current=page]:text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="flex items-center gap-1 sm:gap-2">
+    <header className="pointer-events-none sticky top-0 z-40 h-0">
+      <div className="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-2 px-4 pt-4 sm:px-8 lg:px-10">
+        <Link href="/" aria-label="SOS SECOURS, accueil" className={`pointer-events-auto px-4 py-2 font-serif text-[17px] whitespace-nowrap tracking-[0.04em] [font-variation-settings:'SOFT'_100,'WONK'_1] ${pill}`}>
+          SOS-Secours
+        </Link>
+        <div className="pointer-events-auto flex items-center gap-1.5">
+          <nav aria-label="Navigation principale" className="hidden lg:block">
+            <ul className={`flex items-center p-1 text-[13px] ${pill}`}>
+              {NAV.map((n) => (
+                <li key={n.href}>
+                  <Link
+                    href={n.href}
+                    aria-current={isActive(n.href) ? 'page' : undefined}
+                    className="block rounded-full px-3.5 py-1.5 whitespace-nowrap transition-colors hover:bg-(--w-linen)/15 aria-[current=page]:bg-(--w-linen) aria-[current=page]:text-(--w-dark)"
+                  >
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <CartLink />
-          <Link href="/devis" aria-label="Demander un devis" className={buttonClass('primary', 'px-3.5! py-2.5! whitespace-nowrap sm:px-5! sm:py-3!')}>
+          <Link href="/devis" aria-label="Demander un devis" className="rounded-full bg-(--w-linen) px-4 py-2 text-[13px] font-medium whitespace-nowrap text-(--w-dark) shadow-sm transition-colors hover:bg-white">
             <span className="sm:hidden">Devis</span>
-            <span className="max-sm:hidden">Demander un devis</span>
+            <span className="max-sm:hidden">Demander un devis</span> <span aria-hidden>↗</span>
           </Link>
           <button
             type="button"
-            className="flex size-10 items-center justify-center xl:hidden"
+            className={`flex size-9 items-center justify-center lg:hidden ${pill}`}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <CloseIcon /> : <MenuIcon />}
+            {open ? (
+              <span aria-hidden className="relative block size-4 before:absolute before:top-1/2 before:left-0 before:h-px before:w-4 before:rotate-45 before:bg-current after:absolute after:top-1/2 after:left-0 after:h-px after:w-4 after:-rotate-45 after:bg-current" />
+            ) : (
+              <span aria-hidden className="block h-px w-4 bg-current shadow-[0_5px_0_currentColor,0_-5px_0_currentColor]" />
+            )}
           </button>
         </div>
       </div>
 
       {open && (
-        <div id="mobile-menu" className="fixed inset-x-0 top-[68px] bottom-0 z-40 overflow-y-auto bg-ivory xl:hidden">
-          <nav aria-label="Navigation mobile" className="px-5 pt-6 pb-10 sm:px-8">
-            <ul className="divide-y divide-line border-y border-line">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="flex items-center justify-between py-5 font-serif text-[1.75rem] aria-[current=page]:text-accent">
+        <div id="mobile-menu" className="pointer-events-auto fixed inset-0 -z-10 overflow-y-auto bg-(--w-dark) text-(--w-linen) lg:hidden">
+          <nav aria-label="Navigation mobile" className="px-5 pt-32 pb-10 sm:px-8">
+            <ul>
+              {NAV.map((item, i) => (
+                <li key={item.href} className="reveal border-b border-(--w-linen)/12" style={{ animationDelay: `${i * 50}ms` }}>
+                  <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="flex items-baseline gap-4 py-4 text-[2rem] leading-none tracking-[-0.04em] aria-[current=page]:text-[#e07a68]">
+                    <span className="font-mono text-xs text-(--w-linen)/45">0{i + 1}</span>
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/devis" className={buttonClass('primary', 'mt-8 w-full')}>
-              Demander un devis
+            <Link href="/devis" className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-(--w-accent) px-5 py-3.5 text-sm font-medium">
+              Demander un devis <span aria-hidden>↗</span>
             </Link>
           </nav>
         </div>

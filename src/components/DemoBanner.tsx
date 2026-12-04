@@ -3,7 +3,7 @@
  */
 export function DemoBanner() {
   return (
-    <div role="note" className="bg-ink px-4 py-1.5 text-center text-[11px] tracking-[0.08em] text-ivory/85 sm:text-xs">
+    <div role="note" className="relative z-50 bg-(--w-dark) px-4 py-1.5 text-center font-mono text-[10px] tracking-[0.06em] text-(--w-linen)/75 sm:text-[11px]">
       Prototype · Données de démonstration : sessions, notes, stocks et inscriptions sont fictifs
     </div>
   )

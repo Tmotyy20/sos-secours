@@ -45,7 +45,7 @@ export default function CustomPage() {
         <ol className="fx-reveal mt-12 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((s, i) => (
             <li key={s.title} className="bg-ivory p-6 lg:p-7">
-              <span className="font-serif text-3xl text-accent">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-mono tracking-[-0.04em] text-3xl text-accent">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="mt-4 text-2xl">{s.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-ink-soft">{s.text}</p>
             </li>

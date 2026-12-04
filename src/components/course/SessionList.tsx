@@ -8,7 +8,7 @@ import { buttonClass } from '../ui/Button'
 export function SessionList({ sessions, courseSlug }: { sessions: SessionWithSeats[]; courseSlug: string }) {
   if (!sessions.length) {
     return (
-      <p className="border border-line bg-paper p-6 text-sm text-ink-soft">
+      <p className="rounded-[6px] bg-ivory-deep p-6 text-sm text-ink-soft">
         Aucune session inter-entreprises programmée pour le moment. Cette formation est proposée en intra-entreprise, aux dates de votre choix.
       </p>
     )
@@ -21,7 +21,7 @@ export function SessionList({ sessions, courseSlug }: { sessions: SessionWithSea
         return (
           <li key={s.id} className="grid gap-4 py-5 sm:grid-cols-[1fr_auto] sm:items-center">
             <div>
-              <p className="font-serif text-2xl leading-tight">{formatDate(s.startDate)}</p>
+              <p className="font-mono tracking-[-0.04em] text-2xl leading-tight">{formatDate(s.startDate)}</p>
               <p className="mt-1 text-sm text-ink-soft">
                 {formatTime(s.startDate)} – {formatTime(s.endDate)}
                 {new Date(s.endDate).toDateString() !== new Date(s.startDate).toDateString() && <> · jusqu’au {formatDate(s.endDate, { year: undefined })}</>}

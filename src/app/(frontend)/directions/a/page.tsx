@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: 'Accueil · direction A (présentatio
 export default async function HomeDirectionA() {
   const { courses, sectors, references, ratings, outcomes } = await getHomeData()
   return (
-    <>
+    <div className="theme-classic">
       <HeroA />
       <SectorEntries sectors={sectors} />
       <FeaturedCourses courses={courses} stats={ratings.byCourse} />
@@ -27,6 +27,6 @@ export default async function HomeDirectionA() {
       <ReferencesStrip references={references} />
       <QualiopiBlock />
       <ClosingCta />
-    </>
+    </div>
   )
 }

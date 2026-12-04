@@ -51,7 +51,7 @@ export default async function CataloguePage({ searchParams }: Props) {
               <p className="eyebrow mb-3">{g.label}</p>
               <ul className="flex flex-wrap gap-2">
                 <li>
-                  <Link href={hrefWith(g.key, undefined)} aria-current={!filters[g.key] ? 'true' : undefined} className="inline-block border border-line px-3.5 py-2 text-sm transition-colors hover:border-ink aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-ivory">
+                  <Link href={hrefWith(g.key, undefined)} aria-current={!filters[g.key] ? 'true' : undefined} className="inline-block rounded-full border border-line px-3.5 py-2 text-sm transition-colors hover:border-ink aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-ivory">
                     Tous
                   </Link>
                 </li>
@@ -60,7 +60,7 @@ export default async function CataloguePage({ searchParams }: Props) {
                     <Link
                       href={hrefWith(g.key, filters[g.key] === o.value ? undefined : o.value)}
                       aria-current={filters[g.key] === o.value ? 'true' : undefined}
-                      className="inline-block border border-line px-3.5 py-2 text-sm transition-colors hover:border-ink aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-ivory"
+                      className="inline-block rounded-full border border-line px-3.5 py-2 text-sm transition-colors hover:border-ink aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-ivory"
                     >
                       {o.label}
                     </Link>
@@ -83,7 +83,7 @@ export default async function CataloguePage({ searchParams }: Props) {
             ))}
           </ul>
         ) : (
-          <p className="mt-10 border border-line bg-paper p-8 text-ink-soft">
+          <p className="mt-10 rounded-[6px] bg-ivory-deep p-8 text-ink-soft">
             Aucune formation ne correspond à ces critères. <Link href="/formations" className="link-underline">Voir tout le catalogue</Link> ou{' '}
             <Link href="/sur-mesure" className="link-underline">concevoir une formation sur mesure</Link>.
           </p>

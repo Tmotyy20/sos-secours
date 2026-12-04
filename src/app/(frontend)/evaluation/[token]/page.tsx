@@ -19,7 +19,7 @@ export default async function EvaluationPage({ params }: Props) {
   const session = evaluation && typeof evaluation.session === 'object' ? evaluation.session : null
 
   return (
-    <Container className="max-w-3xl! py-14 sm:py-20">
+    <Container className="max-w-3xl! pt-28 pb-20 sm:pt-36 sm:pb-28">
       <p className="eyebrow">Évaluation de fin de formation</p>
       {!evaluation || !course ? (
         <>

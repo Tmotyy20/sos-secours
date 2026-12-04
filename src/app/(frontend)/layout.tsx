@@ -1,4 +1,7 @@
 import '@fontsource-variable/cormorant-garamond'
+import '@fontsource-variable/fraunces/full.css'
+import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/plus-jakarta-sans'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/newsreader'
 import type { Metadata, Viewport } from 'next'
@@ -9,7 +12,6 @@ import { DemoBanner } from '@/components/DemoBanner'
 import { Footer } from '@/components/Footer'
 import { ScrollFx } from '@/components/fx/ScrollFx'
 import { Header } from '@/components/Header'
-import { HideOnHome } from '@/components/HideOnHome'
 import './styles.css'
 
 // Content comes from the database at request time (nothing is prerendered at build time).
@@ -26,7 +28,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f7f4ee',
+  themeColor: '#f7f5f0',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,9 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="content" className="flex-1">
             {children}
           </main>
-          <HideOnHome>
-            <Footer />
-          </HideOnHome>
+          <Footer />
           <ScrollFx />
         </CartProvider>
       </body>

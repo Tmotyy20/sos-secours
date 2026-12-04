@@ -29,8 +29,8 @@ export function CartQuote() {
   if (!ready) return <p className="text-ink-soft">Chargement du panier…</p>
   if (!lines.length) {
     return (
-      <div className="border border-line bg-paper p-10 text-center">
-        <p className="font-serif text-3xl">Votre panier de devis est vide</p>
+      <div className="rounded-[6px] bg-ivory-deep p-10 text-center">
+        <p className="tracking-[-0.03em] text-3xl">Votre panier de devis est vide</p>
         <p className="mt-3 text-ink-soft">Ajoutez du matériel depuis la boutique pour recevoir un devis.</p>
         <Link href="/boutique" className={buttonClass('primary', 'mt-8')}>Voir la boutique</Link>
       </div>
@@ -45,7 +45,7 @@ export function CartQuote() {
           {lines.map((l) => (
             <li key={l.productId} className="flex items-center gap-4 py-5">
               <div className="min-w-0 flex-1">
-                <Link href={`/boutique/${l.slug}`} className="font-serif text-xl hover:text-accent">{l.name}</Link>
+                <Link href={`/boutique/${l.slug}`} className="tracking-[-0.03em] text-xl hover:text-accent">{l.name}</Link>
                 {l.minQuantity > 1 && <p className="text-xs text-ink-mute">Minimum {l.minQuantity}</p>}
               </div>
               <label className="sr-only" htmlFor={`q-${l.productId}`}>Quantité pour {l.name}</label>

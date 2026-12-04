@@ -36,7 +36,7 @@ export default async function QualityPage() {
           {indicators.map((i) => (
             <div key={i.label} className="grid gap-4 py-8 md:grid-cols-12">
               <dt className="md:col-span-4">
-                <span className="block font-serif text-5xl leading-none">{i.value}</span>
+                <span className="block font-mono tracking-[-0.04em] text-5xl leading-none">{i.value}</span>
                 <span className="mt-3 block font-medium">{i.label}</span>
               </dt>
               <dd className="text-sm leading-relaxed text-ink-soft md:col-span-8">
@@ -48,7 +48,7 @@ export default async function QualityPage() {
         </dl>
       </Section>
 
-      <Section id="methode" className="scroll-mt-20 bg-paper">
+      <Section id="methode" className="scroll-mt-20 bg-ivory-deep">
         <SectionHeading eyebrow="Méthode" title="Comment sont calculées les notes" />
         <ol data-fx-stagger className="mt-10 grid gap-8 text-sm leading-relaxed text-ink-soft md:grid-cols-2">
           <li><span className="font-medium text-ink">1. Un lien par participant.</span> À la clôture d’une session, chaque participant reçoit par e-mail un lien d’évaluation personnel, utilisable une seule fois.</li>
@@ -58,7 +58,7 @@ export default async function QualityPage() {
         </ol>
         <div className="fx-reveal mt-12 overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-left text-sm">
-            <caption className="eyebrow mb-4 text-left">Détail par formation</caption>
+            <caption className="pb-4 text-left"><span className="eyebrow">Détail par formation</span></caption>
             <thead>
               <tr className="border-b border-ink">
                 <th className="py-3 pr-4 font-medium">Formation</th>

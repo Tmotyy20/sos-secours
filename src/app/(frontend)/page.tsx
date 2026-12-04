@@ -1,7 +1,3 @@
-import '@fontsource-variable/fraunces/full.css'
-import '@fontsource-variable/jetbrains-mono'
-import '@fontsource-variable/plus-jakarta-sans'
-
 import {
   Courses,
   Manifesto,
@@ -9,8 +5,6 @@ import {
   Reviews,
   Statement,
   Voice,
-  WarmFooter,
-  WarmHeader,
   WarmHero,
   ZoomScene,
   WhereContact,
@@ -27,7 +21,6 @@ export default async function HomePage() {
   const [{ ratings, outcomes }, sessions] = await Promise.all([getHomeData(), getUpcomingSessions()])
   return (
     <div className="home-warm">
-      <WarmHeader />
       <WarmHero />
       <Manifesto />
       <ZoomScene />
@@ -37,7 +30,6 @@ export default async function HomePage() {
       <Pillars />
       <Reviews global={ratings.global} outcomes={outcomes} />
       <WhereContact />
-      <WarmFooter />
     </div>
   )
 }

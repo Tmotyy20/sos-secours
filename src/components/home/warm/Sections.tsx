@@ -5,102 +5,19 @@ import { ContactForm } from '@/components/forms/ContactForm'
 import { formatPercent, formatScore } from '@/lib/format'
 import type { SessionWithSeats } from '@/lib/queries'
 import type { RatingStats } from '@/lib/ratings'
-import { LEGAL_LINKS, SITE } from '@/lib/site'
+import { SITE } from '@/lib/site'
 import type { Course } from '@/payload-types'
 
 import { Arch, Circles, Defibrillator, Hands, HeartPulse, Helmet, Memo, Sun } from './Illustrations'
 import { CountUp } from './CountUp'
 import { ScrollWords } from './ScrollWords'
+import { Chip, Container, Letters, pillButton } from '@/components/warm/ui'
 
 /*
  * Home page, design test from design.md (« Calme, Clarté & Transmission Humaine »),
  * composition inspired by casamomo.at: full-screen wordmark, large staggered statements,
  * alternating dark / linen / terracotta blocks, pill navigation and chips.
  */
-
-const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10 ${className}`}>{children}</div>
-)
-
-/** Splits a word into letters, each with its index (--i) for staggered animations. */
-const Letters = ({ text, className, delay = 0 }: { text: string; className: string; delay?: number }) => (
-  <>
-    {[...text].map((ch, i) => (
-      <span key={i} className={className} style={{ '--i': i, '--d': `${delay}ms` } as CSSProperties}>
-        {ch === ' ' ? '\u00a0' : ch}
-      </span>
-    ))}
-  </>
-)
-
-const Chip = ({ children, tone = 'dark' }: { children: ReactNode; tone?: 'dark' | 'light' }) => (
-  <span
-    className={`inline-flex items-center rounded-full px-2.5 py-1 font-mono text-[11px] leading-none tracking-tight ${
-      tone === 'dark' ? 'bg-(--w-linen)/10 text-(--w-linen)/85' : 'bg-(--w-dark)/[0.07] text-(--w-dark)/80'
-    }`}
-  >
-    {children}
-  </span>
-)
-
-const NumberTag = ({ n, label, tone = 'light' }: { n: number; label: string; tone?: 'dark' | 'light' }) => (
-  <p className="flex items-center gap-2 text-xs">
-    <span className={`flex size-5 items-center justify-center rounded-[4px] font-mono text-[10px] ${tone === 'light' ? 'bg-(--w-linen)/20' : 'bg-(--w-dark)/10'}`}>{n}</span>
-    <span className={`rounded-full px-2 py-0.5 ${tone === 'light' ? 'bg-(--w-linen)/20' : 'bg-(--w-dark)/10'}`}>{label}</span>
-  </p>
-)
-
-const pillButton = (tone: 'linen' | 'accent' | 'outline') =>
-  `inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors duration-300 ${
-    tone === 'linen'
-      ? 'bg-(--w-linen) text-(--w-dark) hover:bg-white'
-      : tone === 'accent'
-        ? 'bg-(--w-accent) text-(--w-linen) hover:bg-[#9e3125]'
-        : 'border border-current hover:bg-(--w-linen) hover:text-(--w-dark)'
-  }`
-
-/* ------------------------------------------------------------------ Header */
-const NAV = [
-  { href: '#formations', label: 'Formations' },
-  { href: '/sur-mesure', label: 'Entreprises' },
-  { href: '#equipe', label: 'L’équipe' },
-  { href: '#avis', label: 'Avis' },
-  { href: '#contact', label: 'Contact' },
-]
-
-export function WarmHeader() {
-  return (
-    <header className="pointer-events-none sticky top-0 z-40 h-0">
-      <Container className="flex items-center justify-between pt-4">
-        <Link href="/" aria-label="SOS-Secours, accueil" className="pointer-events-auto rounded-full bg-(--w-dark)/75 px-4 py-2 font-serif text-[17px] whitespace-nowrap tracking-[0.04em] text-(--w-linen) backdrop-blur-md">
-          SOS-Secours
-        </Link>
-        <nav aria-label="Navigation principale" className="pointer-events-auto flex items-center gap-1.5">
-          <ul className="hidden items-center rounded-full bg-(--w-dark)/75 p-1 text-[13px] text-(--w-linen) backdrop-blur-md md:flex">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="block rounded-full px-3.5 py-1.5 transition-colors hover:bg-(--w-linen)/15">{n.label}</Link>
-              </li>
-            ))}
-          </ul>
-          <Link href="#sessions" className="rounded-full bg-(--w-linen) px-4 py-2 text-[13px] font-medium whitespace-nowrap text-(--w-dark) shadow-sm transition-colors hover:bg-white">
-            Réserver<span className="max-sm:hidden"> une session</span> <span aria-hidden>↗</span>
-          </Link>
-          <details className="group relative md:hidden">
-            <summary className="flex size-9 cursor-pointer list-none items-center justify-center rounded-full bg-(--w-dark)/75 text-(--w-linen) backdrop-blur-md [&::-webkit-details-marker]:hidden" aria-label="Menu">
-              <span className="block h-px w-4 bg-current shadow-[0_5px_0_currentColor,0_-5px_0_currentColor] group-open:shadow-none" />
-            </summary>
-            <ul className="absolute right-0 mt-2 w-48 rounded-2xl bg-(--w-dark)/95 p-2 text-sm text-(--w-linen) backdrop-blur-md">
-              {NAV.map((n) => (
-                <li key={n.href}><Link href={n.href} className="block rounded-xl px-3 py-2.5 hover:bg-(--w-linen)/10">{n.label}</Link></li>
-              ))}
-            </ul>
-          </details>
-        </nav>
-      </Container>
-    </header>
-  )
-}
 
 /* ------------------------------------------------------------------ 1. Hero */
 export function WarmHero() {
@@ -526,40 +443,3 @@ export function WhereContact() {
 }
 
 /* ------------------------------------------------------------------ Footer */
-export function WarmFooter() {
-  return (
-    <footer className="fx-layer overflow-hidden bg-(--w-accent) pt-16 text-(--w-linen)">
-      <Container className="grid gap-10 sm:grid-cols-3">
-        <div>
-          <NumberTag n={1} label="Menu" />
-          <ul className="mt-5 space-y-1.5 text-lg">
-            {NAV.map((n) => <li key={n.href}><Link href={n.href} className="hover:opacity-70">{n.label}</Link></li>)}
-          </ul>
-        </div>
-        <div>
-          <NumberTag n={2} label="Formations" />
-          <ul className="mt-5 space-y-1.5 text-lg">
-            {SHEETS.map((s) => <li key={s.title}><Link href={s.href} className="hover:opacity-70">{s.short}</Link></li>)}
-          </ul>
-        </div>
-        <div className="sm:text-right">
-          <div className="sm:flex sm:justify-end"><NumberTag n={3} label="Contact" /></div>
-          <p className="mt-5 text-lg"><a href={`mailto:${SITE.email}`} className="hover:opacity-70">{SITE.email}</a></p>
-          <p className="text-lg"><a href={`tel:${SITE.phoneHref}`} className="hover:opacity-70">{SITE.phone}</a></p>
-          <p className="mt-3 text-sm opacity-80">{SITE.address.street}<br />{SITE.address.postcode} {SITE.address.city}</p>
-        </div>
-      </Container>
-      <p aria-hidden data-fx="bottom" className="mt-10 -mb-[0.2em] text-center font-serif text-[min(14.5vw,19rem)] leading-[0.9] tracking-[-0.03em] whitespace-nowrap select-none [font-variation-settings:'SOFT'_100,'WONK'_1]">
-        <Letters text="SOS Secours" className="fx-wave" />
-      </p>
-      <div className="relative bg-(--w-accent)">
-        <Container className="flex flex-col gap-3 border-t border-(--w-linen)/20 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p className="opacity-80">© 2026 SOS-Secours · {SITE.nda}</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            {LEGAL_LINKS.map((l) => <li key={l.href}><Link href={l.href} className="opacity-80 hover:opacity-100">{l.label}</Link></li>)}
-          </ul>
-        </Container>
-      </div>
-    </footer>
-  )
-}

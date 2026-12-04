@@ -23,12 +23,12 @@ export function RatingInline({ stats }: { stats: RatingStats }) {
 export function RatingPanel({ stats }: { stats: RatingStats }) {
   const period = `du ${formatDate(stats.period.from)} au ${formatDate(stats.period.to)}`
   return (
-    <div className="border border-line bg-paper p-6 sm:p-8" data-testid="course-rating">
+    <div className="rounded-[6px] bg-ivory-deep p-6 sm:p-8" data-testid="course-rating">
       <p className="eyebrow">Satisfaction des participants</p>
       {stats.publishable && stats.average != null && stats.criteria ? (
         <>
           <p className="mt-4 flex items-baseline gap-2">
-            <span className="font-serif text-6xl leading-none" data-testid="rating-average">{formatScore(stats.average)}</span>
+            <span className="font-mono tracking-[-0.04em] text-6xl leading-none" data-testid="rating-average">{formatScore(stats.average)}</span>
             <span className="text-ink-soft">/ 5</span>
           </p>
           <dl className="mt-6 space-y-3 text-sm">

@@ -57,8 +57,11 @@ export default async function CoursePage({ params }: Props) {
   return (
     <article>
       {/* ---------- Header ---------- */}
-      <div className="border-b border-line">
-        <Container className="pt-8 pb-14 sm:pt-10 sm:pb-20">
+      <div
+        className="on-dark relative overflow-hidden"
+        style={{ backgroundImage: 'radial-gradient(55% 70% at 80% 20%, rgba(232,186,140,0.22), transparent 62%), radial-gradient(40% 55% at 5% 100%, rgba(184,58,45,0.18), transparent 70%), linear-gradient(180deg, #2a2520 0%, #1c1b19 80%)' }}
+      >
+        <Container className="pt-28 pb-16 sm:pt-32 sm:pb-24">
           <nav aria-label="Fil d’Ariane" className="text-xs text-ink-soft">
             <ol className="flex flex-wrap gap-2">
               <li><Link href="/formations" className="hover:text-ink">Formations</Link> /</li>
@@ -68,7 +71,7 @@ export default async function CoursePage({ params }: Props) {
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="reveal lg:col-span-7">
               <p className="eyebrow mb-5">{labelOf(THEMES, course.theme)}</p>
-              <h1 className="text-title sm:text-[3.6rem]! sm:leading-[1.04]!"><span className="fx-line"><span>{course.title}</span></span></h1>
+              <h1 className="text-title sm:text-[4.4rem]! sm:leading-[0.98]!"><span className="fx-line"><span>{course.title}</span></span></h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">{course.summary}</p>
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-8 sm:grid-cols-4">
                 {[
@@ -119,7 +122,7 @@ export default async function CoursePage({ params }: Props) {
             <ol data-fx-stagger className="mt-6 divide-y divide-line border-y border-line">
               {(course.program ?? []).map((p, i) => (
                 <li key={p.id} className="flex gap-5 py-4">
-                  <span className="font-serif text-lg text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-mono tracking-[-0.04em] text-lg text-accent">{String(i + 1).padStart(2, '0')}</span>
                   <span>{p.item}</span>
                 </li>
               ))}
@@ -158,14 +161,14 @@ export default async function CoursePage({ params }: Props) {
           <div className="space-y-6 lg:sticky lg:top-24">
             <RatingPanel stats={rating} />
             <div className="fx-reveal border border-ink p-6 sm:p-8">
-              <p className="font-serif text-2xl">Une question, un groupe, une date ?</p>
+              <p className="tracking-[-0.03em] text-2xl">Une question, un groupe, une date ?</p>
               <p className="mt-3 text-sm text-ink-soft">Nous adaptons durée, lieu et contenu à vos équipes. Réponse sous 24 h ouvrées.</p>
               <ButtonLink href={`/devis?formation=${course.slug}`} className="mt-6 w-full" arrow>Demander un devis</ButtonLink>
             </div>
             {references.length > 0 && (
               <div className="p-1">
                 <p className="eyebrow">Ils font confiance à SOS SECOURS</p>
-                <p className="mt-3 font-serif text-xl leading-snug text-ink-soft">{references.join(' · ')}</p>
+                <p className="mt-3 tracking-[-0.03em] text-xl leading-snug text-ink-soft">{references.join(' · ')}</p>
                 <p className="mt-2 text-xs text-ink-mute">Organisations accompagnées par SOS SECOURS dans les secteurs {sectors.map((s) => s.name).join(' et ')}, toutes formations confondues.</p>
               </div>
             )}

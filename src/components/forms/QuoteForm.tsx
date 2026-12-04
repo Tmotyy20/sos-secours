@@ -50,7 +50,7 @@ export function QuoteForm({ type, courses = [], defaultCourse, defaultPack = [] 
           <legend className="field-label">Éléments du Pack sur mesure</legend>
           <div className="mt-2 grid gap-3 sm:grid-cols-2">
             {PACK_COMPONENTS.map((p) => (
-              <label key={p.value} className="flex cursor-pointer items-center gap-3 border border-line bg-paper px-4 py-3 text-sm transition-colors has-checked:border-ink">
+              <label key={p.value} className="flex cursor-pointer items-center gap-3 rounded-[6px] bg-ivory-deep px-4 py-3 text-sm ring-ink transition-colors has-checked:ring-1">
                 <input type="checkbox" name="packComponents" value={p.value} defaultChecked={packChecked(p.value)} className="size-4 accent-ink" />
                 {p.label}
               </label>

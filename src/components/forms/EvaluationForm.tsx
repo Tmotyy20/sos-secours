@@ -22,9 +22,9 @@ export function EvaluationForm({ token, courseSlug }: { token: string; courseSlu
   const [state, action] = useActionState<FormState, FormData>(submitEvaluation, { status: 'idle' })
   if (state.status === 'success') {
     return (
-      <div role="status" className="border border-ink bg-paper p-8 sm:p-10" data-testid="evaluation-success">
+      <div role="status" className="rounded-[6px] bg-ivory-deep p-8 sm:p-10" data-testid="evaluation-success">
         <span className="flex size-10 items-center justify-center rounded-full bg-ink text-ivory"><CheckIcon className="size-5" /></span>
-        <p className="mt-6 font-serif text-3xl">Merci pour votre retour</p>
+        <p className="mt-6 tracking-[-0.03em] text-3xl">Merci pour votre retour</p>
         <p className="mt-3 text-ink-soft">{state.message}</p>
         <Link href={`/formations/${courseSlug}`} className={buttonClass('secondary', 'mt-8')}>Voir la fiche de la formation</Link>
       </div>
@@ -36,13 +36,13 @@ export function EvaluationForm({ token, courseSlug }: { token: string; courseSlu
       <ErrorSummary state={state} />
       {CRITERIA.map((c) => (
         <fieldset key={c.name}>
-          <legend className="font-serif text-2xl">{c.label}</legend>
+          <legend className="tracking-[-0.03em] text-2xl">{c.label}</legend>
           <div className="mt-4 grid grid-cols-5 gap-2">
             {[1, 2, 3, 4, 5].map((n) => (
               <label key={n} className="group cursor-pointer">
                 <input type="radio" name={c.name} value={n} required defaultChecked={state.values?.[c.name] === String(n)} className="peer sr-only" />
-                <span className="flex h-16 flex-col items-center justify-center border border-line bg-paper transition-colors group-hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
-                  <span className="font-serif text-2xl leading-none">{n}</span>
+                <span className="flex h-16 flex-col items-center justify-center rounded-[6px] bg-ivory-deep transition-colors group-hover:bg-ink/10 peer-checked:bg-ink peer-checked:bg-ink peer-checked:text-ivory peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+                  <span className="font-mono tracking-[-0.04em] text-2xl leading-none">{n}</span>
                   <span className="mt-1 hidden text-[10px] tracking-wide sm:block">{LABELS[n - 1]}</span>
                 </span>
               </label>
