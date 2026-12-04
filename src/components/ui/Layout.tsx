@@ -54,7 +54,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow?: string
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(55% 70% at 75% 25%, rgba(232,186,140,0.26), transparent 62%), radial-gradient(40% 55% at 10% 95%, rgba(184,58,45,0.2), transparent 70%), linear-gradient(180deg, #2a2520 0%, #1c1b19 80%)',
+            'radial-gradient(55% 70% at 75% 25%, rgba(232,96,26,0.14), transparent 62%), radial-gradient(40% 55% at 10% 95%, rgba(232,96,26,0.12), transparent 70%), linear-gradient(180deg, #3a3f47 0%, #2e3238 80%)',
         }}
       />
       <Arch className="absolute top-[12%] right-[-6%] h-[95%] text-(--w-linen)/10 max-sm:hidden" />
@@ -91,15 +91,15 @@ export function PhotoSlot({ label, className = '', tone = 'light' }: { label: st
       role="img"
       aria-label={`Photo à fournir : ${label}`}
       data-fx="view"
-      className={`fx-photo relative flex items-end overflow-hidden rounded-[6px] ${dark ? 'bg-[#2a2520] text-(--w-linen)/70' : 'bg-[#e6dccd] text-(--w-dark)/60'} ${className}`}
+      className={`fx-photo relative flex items-end overflow-hidden rounded-[6px] ${dark ? 'bg-[#3a3f47] text-(--w-linen)/70' : 'bg-[#eceef1] text-(--w-dark)/60'} ${className}`}
     >
       <div
         aria-hidden
         className="fx-photo-inner absolute inset-0"
         style={{
           backgroundImage: dark
-            ? 'radial-gradient(60% 70% at 70% 25%, rgba(232,186,140,.3), transparent 65%), linear-gradient(180deg, #3a2e26, #1c1b19)'
-            : 'radial-gradient(60% 70% at 70% 22%, rgba(255,246,230,.9), transparent 65%), radial-gradient(50% 60% at 10% 95%, rgba(184,58,45,.18), transparent 70%), linear-gradient(160deg, #eadfcd, #d9c9b3)',
+            ? 'radial-gradient(60% 70% at 70% 25%, rgba(232,96,26,0.17), transparent 65%), linear-gradient(180deg, #3a3f47, #2e3238)'
+            : 'radial-gradient(60% 70% at 70% 22%, rgba(255,255,255,.9), transparent 65%), radial-gradient(50% 60% at 10% 95%, rgba(232,96,26,0.11), transparent 70%), linear-gradient(160deg, #f2f3f5, #dfe2e6)',
         }}
       />
       <span className="relative m-4 rounded-full bg-black/10 px-2.5 py-1 font-mono text-[10px] leading-none">Photo à fournir · {label}</span>

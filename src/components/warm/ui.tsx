@@ -42,7 +42,7 @@ export const pillButton = (tone: 'linen' | 'accent' | 'outline') =>
     tone === 'linen'
       ? 'bg-(--w-linen) text-(--w-dark) hover:bg-white'
       : tone === 'accent'
-        ? 'bg-(--w-accent) text-(--w-linen) hover:bg-[#9e3125]'
+        ? 'bg-(--w-accent) text-(--w-linen) hover:bg-[#b84a10]'
         : 'border border-current hover:bg-(--w-linen) hover:text-(--w-dark)'
   }`
 

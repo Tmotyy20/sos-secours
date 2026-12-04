@@ -59,7 +59,7 @@ export default async function CoursePage({ params }: Props) {
       {/* ---------- Header ---------- */}
       <div
         className="on-dark relative overflow-hidden"
-        style={{ backgroundImage: 'radial-gradient(55% 70% at 80% 20%, rgba(232,186,140,0.22), transparent 62%), radial-gradient(40% 55% at 5% 100%, rgba(184,58,45,0.18), transparent 70%), linear-gradient(180deg, #2a2520 0%, #1c1b19 80%)' }}
+        style={{ backgroundImage: 'radial-gradient(55% 70% at 80% 20%, rgba(232,96,26,0.12), transparent 62%), radial-gradient(40% 55% at 5% 100%, rgba(232,96,26,0.11), transparent 70%), linear-gradient(180deg, #3a3f47 0%, #2e3238 80%)' }}
       >
         <Container className="pt-28 pb-16 sm:pt-32 sm:pb-24">
           <nav aria-label="Fil d’Ariane" className="text-xs text-ink-soft">

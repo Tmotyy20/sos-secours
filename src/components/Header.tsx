@@ -95,7 +95,7 @@ export function Header() {
             <ul>
               {NAV.map((item, i) => (
                 <li key={item.href} className="reveal border-b border-(--w-linen)/12" style={{ animationDelay: `${i * 50}ms` }}>
-                  <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="flex items-baseline gap-4 py-4 text-[2rem] leading-none tracking-[-0.04em] aria-[current=page]:text-[#e07a68]">
+                  <Link href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} className="flex items-baseline gap-4 py-4 text-[2rem] leading-none tracking-[-0.04em] aria-[current=page]:text-[#ff8a4c]">
                     <span className="font-mono text-xs text-(--w-linen)/45">0{i + 1}</span>
                     {item.label}
                   </Link>

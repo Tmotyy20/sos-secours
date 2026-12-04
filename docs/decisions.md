@@ -58,3 +58,11 @@ Choix pris en autonomie (CLAUDE.md §10) : à chaque fois l'option la plus simpl
 - En-tête en pastilles flottantes et pied de page terracotta communs à toutes les pages ; menu complet conservé (règle des 3 clics, bouton « Demander un devis » permanent).
 - Cartes formation : panneau coloré et illustration par thème, repères en étiquettes mono.
 - Les directions A et B gardent leur ancien style via `.theme-classic` (comparaison client), avec l'en-tête et le pied de page communs.
+
+## 2026-12-04 — Couleurs reprises de la page de vente « Nos offres »
+
+- Source : la page de vente fournie par le client (fichier HTML destiné à Google Sites). Seules les couleurs sont reprises ; mise en page et polices de design.md inchangées.
+- Fonds blanc et gris clair (#F2F3F5), encre et blocs sombres anthracite (#1F2328, #2E3238), texte secondaire #6B6F76.
+- Orange : #C9521A pour le texte, les boutons et le pied de page (contraste 6:1 sur blanc, AA) ; #E8601A, celui de la page, réservé aux décors et lueurs (3,4:1, insuffisant pour du texte courant) ; #B84A10 au survol.
+- Vert de validation #17804F (plus foncé que le #1E9C62 de la page, pour rester lisible en petit texte).
+- Directions A, B et C et e-mails : couleurs inchangées.

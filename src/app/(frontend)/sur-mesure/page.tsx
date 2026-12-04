@@ -29,7 +29,7 @@ const PACK_TEXT: Record<string, string> = {
 
 const Marked = ({ text }: { text: string }) => {
   const [main, tbc] = text.split(' [À CONFIRMER')
-  return <>{main}{tbc && <span className="text-[#e9a9ab]"> [À CONFIRMER{tbc}</span>}</>
+  return <>{main}{tbc && <span className="text-[#ffb48a]"> [À CONFIRMER{tbc}</span>}</>
 }
 
 export default function CustomPage() {

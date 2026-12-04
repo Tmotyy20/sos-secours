@@ -12,9 +12,9 @@ import { RatingInline } from './Rating'
 /** One colour and one line illustration per theme (design.md: editorial course sheets). */
 const PANELS = {
   secourisme: { panel: 'bg-(--w-accent) text-(--w-linen)', Icon: HeartPulse },
-  incendie: { panel: 'bg-[#2a2622] text-[#f0b48a]', Icon: Sun },
-  electrique: { panel: 'bg-(--w-sage) text-[#cfe0d5]', Icon: Defibrillator },
-  innovation: { panel: 'bg-[#e4ddd0] text-(--w-dark)', Icon: Circles },
+  incendie: { panel: 'bg-[#2e3238] text-[#ff8a4c]', Icon: Sun },
+  electrique: { panel: 'bg-(--w-sage) text-[#c3c7cd]', Icon: Defibrillator },
+  innovation: { panel: 'bg-[#e6e8eb] text-(--w-dark)', Icon: Circles },
 } as const
 
 const Chip = ({ children }: { children: ReactNode }) => (

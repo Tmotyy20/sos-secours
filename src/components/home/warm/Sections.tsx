@@ -29,7 +29,7 @@ export function WarmHero() {
           className="absolute inset-0"
           style={{
             background:
-              'radial-gradient(60% 70% at 68% 32%, rgba(232,186,140,0.34), transparent 62%), radial-gradient(40% 50% at 20% 85%, rgba(184,58,45,0.22), transparent 70%), linear-gradient(180deg, #2a2520 0%, #1c1b19 75%)',
+              'radial-gradient(60% 70% at 68% 32%, rgba(232,96,26,0.19), transparent 62%), radial-gradient(40% 50% at 20% 85%, rgba(232,96,26,0.13), transparent 70%), linear-gradient(180deg, #3a3f47 0%, #2e3238 75%)',
           }}
         />
         <Arch className="absolute top-[10%] left-1/2 h-[78%] -translate-x-[10%] text-(--w-linen)/12" />
@@ -81,13 +81,13 @@ export function ZoomScene() {
   return (
     <section data-fx="sticky" className="fx-layer h-[230vh] bg-(--w-dark)">
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden">
-        <div className="fx-zoom-frame relative h-full w-full overflow-hidden bg-[#3a2a22] will-change-transform">
+        <div className="fx-zoom-frame relative h-full w-full overflow-hidden bg-[#3a3f47] will-change-transform">
           <div aria-hidden className="fx-zoom-inner absolute inset-0">
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(55% 65% at 70% 30%, rgba(247,214,170,0.75), transparent 65%), radial-gradient(50% 60% at 15% 90%, rgba(184,58,45,0.55), transparent 70%), linear-gradient(160deg, #6b4a36 0%, #3a2a22 60%, #241c17 100%)',
+                  'radial-gradient(55% 65% at 70% 30%, rgba(255,138,76,0.45), transparent 65%), radial-gradient(50% 60% at 15% 90%, rgba(232,96,26,0.33), transparent 70%), linear-gradient(160deg, #4a4f57 0%, #3a3f47 60%, #2e3238 100%)',
               }}
             />
             <Arch className="absolute top-[6%] left-[54%] h-[92%] text-(--w-linen)/25" />
@@ -152,7 +152,7 @@ const SHEETS: Sheet[] = [
     benefit: 'Utiliser un défibrillateur sans hésiter, et réagir avec justesse face aux urgences des tout-petits.',
     chips: ['3 h', 'Parents, crèches, écoles', 'Attestation', 'Intra · Inter'],
     Icon: Defibrillator,
-    panel: 'bg-[#2c2925] text-(--w-linen)',
+    panel: 'bg-[#3a3f47] text-(--w-linen)',
   },
 ]
 
@@ -217,7 +217,7 @@ export function Courses({ sessions }: { sessions: SessionWithSeats[] }) {
                     <span className="font-mono text-[13px] text-(--w-linen)/80">{shortDate(s.startDate)}</span>
                     <span className="text-[15px] group-hover:text-white">{course.shortTitle || course.title}</span>
                     <span className="hidden sm:block"><Chip>{course.durationHours} h</Chip></span>
-                    <span className={`font-mono text-[11px] whitespace-nowrap ${s.seatsLeft <= 2 ? 'text-[#f0a493]' : 'text-[#a9c7b5]'}`}>
+                    <span className={`font-mono text-[11px] whitespace-nowrap ${s.seatsLeft <= 2 ? 'text-[#ff8a4c]' : 'text-[#c3c7cd]'}`}>
                       {s.seatsLeft} {s.seatsLeft > 1 ? 'places' : 'place'} <span aria-hidden className="ml-1 text-(--w-linen)/60 group-hover:text-(--w-linen)">↗</span>
                     </span>
                   </Link>
@@ -247,7 +247,7 @@ export function Statement() {
           <HeartPulse className="warm-float w-full text-(--w-accent)" />
         </div>
         <div className="fx-float absolute right-[9%] bottom-[13%] w-20 sm:w-32" style={float('30vw', '25vh', '35deg', 0.25)}>
-          <Hands className="warm-float w-full text-[#a9c7b5] [animation-delay:-3s]" />
+          <Hands className="warm-float w-full text-[#c3c7cd] [animation-delay:-3s]" />
         </div>
         <div className="fx-float absolute top-[16%] right-[20%] hidden w-20 md:block" style={float('20vw', '-30vh', '50deg', 0.2)}>
           <Defibrillator className="warm-float w-full text-(--w-linen)/45 [animation-delay:-5s]" />
@@ -281,7 +281,7 @@ export function Voice() {
         <div className="mt-20 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div data-fx="enter" className="fx-grow relative aspect-[4/3] overflow-hidden bg-(--w-sand) lg:col-span-7">
             <div aria-hidden className="fx-grow-inner absolute inset-0">
-              <div className="absolute inset-0" style={{ background: 'radial-gradient(70% 80% at 30% 20%, rgba(232,186,140,0.45), transparent 70%)' }} />
+              <div className="absolute inset-0" style={{ background: 'radial-gradient(70% 80% at 30% 20%, rgba(232,96,26,0.25), transparent 70%)' }} />
               <Helmet className="absolute bottom-[12%] left-[10%] w-[22%] text-(--w-dark)/25" />
               <HeartPulse className="absolute top-[14%] right-[12%] w-[18%] text-(--w-accent)/45" />
             </div>
@@ -312,7 +312,7 @@ const PILLARS = [
     text: '80 % de mise en situation concrète, mannequins connectés, scénarios adaptés à votre quotidien ou à votre poste de travail.',
     Icon: Circles,
     card: 'bg-(--w-dark) text-(--w-linen)',
-    accent: 'text-[#e3a58f]',
+    accent: 'text-[#ff8a4c]',
   },
   {
     title: 'Calme & Bienveillance',
@@ -326,7 +326,7 @@ const PILLARS = [
     text: 'Un mémo récapitulatif remis à chaque participant, des conseils d’équipement et le suivi de vos recyclages.',
     Icon: Memo,
     card: 'bg-(--w-sage) text-(--w-linen)',
-    accent: 'text-[#cfe0d5]',
+    accent: 'text-[#c3c7cd]',
   },
 ]
 
